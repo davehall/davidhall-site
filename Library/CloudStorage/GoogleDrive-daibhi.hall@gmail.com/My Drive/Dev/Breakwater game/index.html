@@ -1,0 +1,3650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Breakwater — Port Varenna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       BREAKWATER — Dark Coastal Slate Design Tokens
+       Inspired by Michelangelo Antonioni's mid-century coastal cinema
+       ========================================================================== */
+    :root {
+      --bg-slate: #13181B;
+      --surface-concrete: #1B2226;
+      --surface-elevated: #212A2F;
+      --border-hairline: #293338;
+      --border-strong: #37444B;
+      --text-primary: #E5E2DA;
+      --text-secondary: #8A98A0;
+      --text-muted: #64727A;
+      --accent-rust: #C96A46;
+      --accent-rust-soft: rgba(201, 106, 70, 0.14);
+      --accent-amber: #C79B52;
+      --accent-amber-soft: rgba(199, 155, 82, 0.14);
+      --accent-seagreen: #5B7A78;
+      --font-editorial: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #0E1215;
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Centered Mobile-First App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-slate);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      /* clip (not just hidden) so focus or scrollIntoView can never scroll the shell
+         and drag an off-screen sheet into view */
+      overflow: clip;
+    }
+
+    @media (min-width: 441px) {
+      .app-shell {
+        border-left: 1px solid var(--border-hairline);
+        border-right: 1px solid var(--border-hairline);
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    /* ==========================================================================
+       1. SLIM TOP BAR
+       ========================================================================== */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background-color: var(--bg-slate);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 10;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .day-counter {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Narrow phones (360–420px): stack the day counter under the title so it
+       no longer runs underneath the Proof / Attention pills */
+    @media (max-width: 420px) {
+      .brand-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        line-height: 1.25;
+      }
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill strong {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pill.is-attention strong {
+      color: var(--accent-amber);
+    }
+
+    .btn-top {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--surface-concrete);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-top:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .btn-top:active {
+      transform: scale(0.97);
+    }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+      color: var(--text-secondary);
+    }
+
+    .btn-icon:hover {
+      color: var(--text-primary);
+    }
+
+    .unread-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-rust);
+      border: 1.5px solid var(--bg-slate);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .unread-dot.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       2. PIXEL-ART VIEWPORT (16:9, 320x180)
+       ========================================================================== */
+    .viewport-section {
+      flex-shrink: 0;
+      background-color: #0F1417;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .canvas-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #161C20;
+      overflow: hidden;
+    }
+
+    .canvas-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 0 18px rgba(0, 0, 0, 0.28);
+    }
+
+    #scene-canvas,
+    #gallery-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .viewport-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background-color: var(--surface-concrete);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .caption-location {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .caption-tag {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    /* ==========================================================================
+       3. NARRATIVE DISPATCH AREA (MIDDLE)
+       ========================================================================== */
+    .dispatch-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 18px 14px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .beat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .day-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .beat-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .beat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .beat-dot.passed {
+      background-color: var(--text-muted);
+    }
+
+    .beat-dot.active {
+      background-color: var(--accent-rust);
+      transform: scale(1.2);
+    }
+
+    .narrative-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4px 0 12px;
+    }
+
+    .narrative-text {
+      font-size: 16.5px;
+      line-height: 1.68;
+      color: var(--text-primary);
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .narrative-text.fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .narrative-text p + p {
+      margin-top: 12px;
+    }
+
+    /* Inline subtle notification toast when a clue or stat changes */
+    .inline-notice {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-concrete);
+      border-left: 2px solid var(--accent-rust);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .inline-notice.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .inline-notice strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* End-of-Day Lock Card */
+    .lock-card {
+      background-color: var(--surface-concrete);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      margin: auto 0;
+    }
+
+    .lock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-rust);
+      margin-bottom: 10px;
+    }
+
+    .lock-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-rust);
+    }
+
+    .lock-heading {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .lock-note {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .lock-schedule {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. BOTTOM THUMB ZONE
+       ========================================================================== */
+    .thumb-zone {
+      flex-shrink: 0;
+      padding: 12px 16px calc(16px + var(--safe-bottom));
+      background-color: var(--bg-slate);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-choice {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 16px;
+      background-color: var(--surface-concrete);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-choice:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .btn-choice:active {
+      transform: scale(0.985);
+      border-color: var(--accent-rust);
+    }
+
+    .btn-choice .choice-arrow {
+      color: var(--text-muted);
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-choice:hover .choice-arrow {
+      color: var(--accent-rust);
+      transform: translateX(2px);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 16px;
+      background-color: var(--accent-rust);
+      border: 1px solid var(--accent-rust);
+      border-radius: var(--radius-md);
+      color: #F7F5F0;
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-subtle {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background-color: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-family: var(--font-editorial);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--surface-concrete);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. SLIDE-UP DOSSIER DRAWER & SETTINGS MODAL
+       ========================================================================== */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(8, 11, 13, 0.72);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 82dvh;
+      background-color: var(--surface-concrete);
+      border-top: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      /* Closed sheets are hidden (not just moved off-screen) so nothing inside them
+         can take focus; visibility flips after the slide-out finishes. */
+      visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s;
+      z-index: 50;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-sheet.open {
+      transform: translateY(0);
+      visibility: visible;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--border-strong);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-editorial);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-close:hover {
+      color: var(--text-primary);
+      background-color: var(--surface-elevated);
+    }
+
+    /* Dossier Meters */
+    .dossier-meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-slate);
+      flex-shrink: 0;
+    }
+
+    .meter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meter-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .meter-label-row strong {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-track {
+      height: 5px;
+      width: 100%;
+      background-color: var(--surface-elevated);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .meter-fill.proof {
+      background-color: var(--text-primary);
+    }
+
+    .meter-fill.attention {
+      background-color: var(--accent-amber);
+    }
+
+    /* Dossier Tabs */
+    .tab-bar {
+      display: flex;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 12px 2px;
+      font-family: var(--font-editorial);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent-rust);
+    }
+
+    .sheet-content {
+      padding: 16px 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .dossier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dossier-item {
+      padding: 12px 14px;
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .dossier-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dossier-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dossier-item-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .dossier-item-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Settings Sheet Controls */
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-card {
+      padding: 14px;
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .settings-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .settings-card p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .file-upload-label:hover {
+      border-color: var(--accent-rust);
+    }
+
+    .file-upload-input {
+      display: none;
+    }
+
+    .settings-feedback {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--accent-amber);
+      min-height: 18px;
+    }
+
+    /* Spoiler-safe story check report: positions and problem types only, never story text */
+    .check-report {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .check-report ul {
+      margin: 6px 0 10px 18px;
+    }
+
+    .check-report li + li {
+      margin-top: 3px;
+    }
+
+    .check-report .is-error {
+      color: var(--accent-rust);
+    }
+
+    .playtest-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .playtest-toggle input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-rust);
+    }
+
+    .btn-danger-outline {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      background-color: transparent;
+      border: 1px solid rgba(201, 106, 70, 0.45);
+      border-radius: var(--radius-sm);
+      color: var(--accent-rust);
+      font-family: var(--font-editorial);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--accent-rust-soft);
+    }
+
+    .reset-confirm-row {
+      display: none;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .reset-confirm-row.visible {
+      display: flex;
+    }
+
+    .btn-confirm-yes {
+      flex: 1;
+      min-height: 40px;
+      background-color: var(--accent-rust);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #F7F5F0;
+      font-family: var(--font-editorial);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-confirm-no {
+      flex: 1;
+      min-height: 40px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Location Gallery Sheet */
+    .bottom-sheet.gallery-sheet {
+      max-height: 92dvh;
+    }
+
+    .gallery-preview-wrap {
+      padding: 12px 16px 10px;
+      background-color: #0F1417;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .gallery-preview-wrap .canvas-frame {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .gallery-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-scene-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .gallery-scene-district {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .gallery-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .gallery-counter {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .btn-gallery-nav {
+      height: 32px;
+      padding: 0 10px;
+      background-color: var(--surface-concrete);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-gallery-nav:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--accent-rust);
+    }
+
+    .gallery-district-group {
+      margin-bottom: 16px;
+    }
+
+    .gallery-district-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .gallery-district-heading {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      padding-left: 2px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gallery-item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 11px;
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-editorial);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gallery-item-btn:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .gallery-item-btn.active {
+      border-color: var(--accent-rust);
+      background-color: var(--accent-rust-soft);
+    }
+
+    .gallery-item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .gallery-item-id {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- 1. SLIM TOP BAR -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-title">Breakwater</span>
+        <span class="day-counter" id="day-counter">Day 01 / 14</span>
+      </div>
+      <div class="top-controls">
+        <div class="stat-pill" title="Verifiable evidence gathered">
+          <span>Proof</span>
+          <strong id="stat-proof">0</strong>
+        </div>
+        <div class="stat-pill is-attention" title="Corporate security & PR attention">
+          <span>Attention</span>
+          <strong id="stat-attention">0</strong>
+        </div>
+        <button type="button" class="btn-top" id="btn-dossier" aria-label="Open dossier">
+          <span>Dossier</span>
+          <span class="unread-dot" id="dossier-dot"></span>
+        </button>
+        <button type="button" class="btn-top btn-icon" id="btn-settings" aria-label="Settings and story loader">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. PIXEL-ART VIEWPORT (16:9, 320x180) -->
+    <section class="viewport-section" aria-label="Scene viewport">
+      <div class="canvas-frame">
+        <canvas id="scene-canvas" width="320" height="180"></canvas>
+      </div>
+      <div class="viewport-caption">
+        <span class="caption-location" id="scene-location">East Seawall · 07:15</span>
+        <span class="caption-tag" id="scene-tag">Prototype</span>
+      </div>
+    </section>
+
+    <!-- 3. NARRATIVE DISPATCH AREA -->
+    <main class="dispatch-main" id="dispatch-main">
+      <div class="beat-header" id="beat-header">
+        <span class="day-title" id="day-title">The Seawall Walk</span>
+        <div class="beat-dots" id="beat-dots" aria-label="Dispatch progress"></div>
+      </div>
+
+      <div class="narrative-body" id="narrative-body">
+        <div class="narrative-text" id="narrative-text"></div>
+        <div class="inline-notice" id="inline-notice" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- 4. BOTTOM THUMB ZONE -->
+    <footer class="thumb-zone" id="thumb-zone"></footer>
+
+    <!-- BACKDROP FOR SHEETS -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- 5A. SLIDE-UP DOSSIER DRAWER -->
+    <aside class="bottom-sheet" id="dossier-sheet" aria-label="Dossier" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Dossier</h2>
+        <button type="button" class="btn-close" id="btn-close-dossier">Close</button>
+      </div>
+      <div class="dossier-meters">
+        <div class="meter-block">
+          <div class="meter-label-row">
+            <span>Proof</span>
+            <strong id="meter-proof-val">0 / 100</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill proof" id="meter-proof-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-label-row">
+            <span>Attention</span>
+            <strong id="meter-attention-val">0 / 100</strong>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill attention" id="meter-attention-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-evidence" role="tab" aria-selected="true">Evidence</button>
+        <button type="button" class="tab-btn" id="tab-people" role="tab" aria-selected="false">People</button>
+      </div>
+      <div class="sheet-content">
+        <div class="dossier-list" id="dossier-list"></div>
+      </div>
+    </aside>
+
+    <!-- 5B. SETTINGS & SPOILER-SAFE STORY LOADER SHEET -->
+    <aside class="bottom-sheet" id="settings-sheet" aria-label="Settings" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Menu</h2>
+        <button type="button" class="btn-close" id="btn-close-settings">Close</button>
+      </div>
+      <div class="sheet-content">
+        <div class="settings-group">
+          <div class="settings-card">
+            <h3>Location Gallery (15 Scenes)</h3>
+            <p>Inspect all 15 Port Varenna pixel-art locations grouped by district—zero plot spoilers.</p>
+            <button type="button" class="btn-primary" id="btn-open-gallery" style="min-height: 44px; font-size: 14px;">Open Location Gallery</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Load sealed story</h3>
+            <p>Import a <strong>story.json</strong> file to replace the dummy prototype scenes. The file loads directly into the engine so you never have to read the script.</p>
+            <label class="file-upload-label" for="story-file-input">Choose story.json file</label>
+            <input type="file" id="story-file-input" class="file-upload-input" accept=".json,application/json" />
+            <div class="settings-feedback" id="story-load-feedback" aria-live="polite"></div>
+            <div class="check-report" id="story-check-report"></div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Playtest mode</h3>
+            <p>Shows a button on the end-of-day card to unlock the next day straight away instead of waiting until tomorrow. Leave it off to play at the real daily pace.</p>
+            <label class="playtest-toggle">
+              <input type="checkbox" id="playtest-toggle" />
+              <span>Allow early day unlock</span>
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3>Reset progress</h3>
+            <p>Clear your saved day, Dossier notes, and Proof / Attention trackers to start again from Day 01.</p>
+            <button type="button" class="btn-danger-outline" id="btn-reset-request">Reset progress</button>
+            <div class="reset-confirm-row" id="reset-confirm-row">
+              <button type="button" class="btn-confirm-yes" id="btn-reset-yes">Confirm reset</button>
+              <button type="button" class="btn-confirm-no" id="btn-reset-no">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 5C. SPOILER-FREE LOCATION GALLERY SHEET -->
+    <aside class="bottom-sheet gallery-sheet" id="gallery-sheet" aria-label="Location Gallery" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Location Gallery</h2>
+        <button type="button" class="btn-close" id="btn-close-gallery">Close</button>
+      </div>
+      <div class="gallery-preview-wrap">
+        <div class="canvas-frame">
+          <canvas id="gallery-canvas" width="320" height="180"></canvas>
+        </div>
+        <div class="gallery-meta-row">
+          <div>
+            <div class="gallery-scene-title" id="gallery-scene-title">East Seawall</div>
+            <div class="gallery-scene-district" id="gallery-scene-district">Harbour &amp; Industrial Zone</div>
+          </div>
+          <div class="gallery-nav-controls">
+            <button type="button" class="btn-gallery-nav" id="btn-gallery-prev" aria-label="Previous location">Prev</button>
+            <span class="gallery-counter" id="gallery-counter">01 / 15</span>
+            <button type="button" class="btn-gallery-nav" id="btn-gallery-next" aria-label="Next location">Next</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-content" id="gallery-list-container"></div>
+    </aside>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. SPOILER-FREE LOCATION DIRECTORY (15 ANTONIONI SCENES)
+       ========================================================================== */
+    const LOCATIONS = [
+      // Harbour & Industrial Zone
+      { id: "loc_seawall",    name: "East Seawall",                 district: "Harbour & Industrial Zone" },
+      { id: "loc_intake",     name: "Coastal Intake Station",       district: "Harbour & Industrial Zone" },
+      { id: "loc_drydock",    name: "Berth 4 Drydock",              district: "Harbour & Industrial Zone" },
+      { id: "loc_substation", name: "Hillside Transformer Yard",    district: "Harbour & Industrial Zone" },
+      { id: "loc_ferry_pier", name: "North Basin Ferry Slip",       district: "Harbour & Industrial Zone" },
+      // VCPW & Civic Interiors
+      { id: "loc_lobby",      name: "VCPW Main Lobby",              district: "VCPW & Civic Interiors" },
+      { id: "loc_boardroom",  name: "Executive Viewing Room",       district: "VCPW & Civic Interiors" },
+      { id: "loc_archive",    name: "Municipal Records Annex",      district: "VCPW & Civic Interiors" },
+      { id: "loc_clinic",     name: "Port Health Dispensary",       district: "VCPW & Civic Interiors" },
+      { id: "loc_newsroom",   name: "The Municipal Ledger Office",  district: "VCPW & Civic Interiors" },
+      // City & Night
+      { id: "loc_cafe",       name: "Bar Centrale",                 district: "City & Night" },
+      { id: "loc_tram_stop",  name: "Ring Road Transit Shelter",    district: "City & Night" },
+      { id: "loc_promenade",  name: "Concrete Promenade (Dusk)",    district: "City & Night" },
+      { id: "loc_apartment",  name: "Sixth-Floor Walk-Up",          district: "City & Night" },
+      { id: "loc_pressroom",  name: "Printworks Floor (Night)",     district: "City & Night" }
+    ];
+
+    function normalizeSceneId(id) {
+      if (id === "seawall") return "loc_seawall";
+      if (id === "lobby") return "loc_lobby";
+      return LOCATIONS.some((l) => l.id === id) ? id : "loc_seawall";
+    }
+
+    /* ==========================================================================
+       2. SPOILER-SAFE STORY DATA ARCHITECTURE (DUMMY PROTOTYPE SCENES)
+       Supports full Branch-and-Bottleneck engine: flags, requiresFlag,
+       requiresEvidence, gated choices, and multi-ending evaluation.
+       ========================================================================== */
+    const DEFAULT_STORY_DATA = {
+      meta: {
+        title: "Breakwater",
+        city: "Port Varenna",
+        totalSeasonDays: 14,
+        isPrototype: true
+      },
+      days: [
+        {
+          dayNumber: 1,
+          title: "The Seawall Walk",
+          tag: "Harbour & Industrial Zone",
+          endNote: "Prototype Day 01 logged. This dummy dispatch tests the seawall viewport, Dossier logging, memory flags, and end-of-day lock screen.",
+          beats: [
+            {
+              id: "d1_b1",
+              sceneId: "loc_seawall",
+              imageSrc: null,
+              location: "East Seawall · 07:15",
+              text: [
+                "Morning fog sits low over Port Varenna, flattening the harbour into a pale grey sheet. Across the concrete breakwater, the cooling towers of Varenna Coastal Power & Water hum behind the mist.",
+                "You normally walk this stretch before filing your weekly turbine output column for The Municipal Ledger."
+              ],
+              nextBeat: "d1_b2"
+            },
+            {
+              id: "d1_b2",
+              sceneId: "loc_seawall",
+              imageSrc: null,
+              location: "East Seawall · 07:19",
+              text: [
+                "Near bollard fourteen, a man in a dark raincoat stands watching the outfall channel instead of the ferry dock. He notices your press satchel and drops a folded utility worksheet onto the concrete bench beside him.",
+                "\"You cover the quarterly tenders,\" he says without turning. \"Check the intake numbers for Sector Four before noon.\""
+              ],
+              addClue: {
+                id: "clue_dummy_sheet",
+                title: "Folded intake worksheet",
+                day: 1,
+                description: "Dummy test clue: A damp carbon-copy printout showing an unexplained drop in Sector Four water pressure."
+              },
+              addPerson: {
+                id: "person_dummy_engineer",
+                name: "Unidentified technician",
+                role: "VCPW outfall shift (dummy contact)",
+                day: 1,
+                description: "Met briefly on the East Seawall. Spoke quietly and walked toward the bus depot before giving a name."
+              },
+              nextBeat: "d1_b3"
+            },
+            {
+              id: "d1_b3",
+              sceneId: "loc_seawall",
+              imageSrc: null,
+              location: "East Seawall · 07:22",
+              text: [
+                "The technician disappears into the fog. A white VCPW maintenance van slows at the far end of the promenade, its amber roof beacon blinking once before rolling on.",
+                "You have twenty minutes before the newsroom opens."
+              ],
+              choices: [
+                {
+                  label: "Pocket the worksheet and walk quietly to the tram",
+                  nextBeat: "d1_end_quiet",
+                  proofDelta: 10,
+                  attentionDelta: 0,
+                  setFlags: { stayed_quiet_d1: true }
+                },
+                {
+                  label: "Copy the maintenance van's plate number in plain sight",
+                  nextBeat: "d1_end_bold",
+                  proofDelta: 15,
+                  attentionDelta: 10,
+                  setFlags: { noted_van_plate: true }
+                }
+              ]
+            },
+            {
+              id: "d1_end_quiet",
+              sceneId: "loc_seawall",
+              imageSrc: null,
+              location: "East Seawall · 07:26",
+              text: [
+                "You fold the damp sheet into your coat pocket and keep your pace steady. The van turns onto the viaduct without stopping.",
+                "Whatever is happening at the outfall, nobody noticed you picking it up."
+              ],
+              isEndOfDay: true
+            },
+            {
+              id: "d1_end_bold",
+              sceneId: "loc_seawall",
+              imageSrc: null,
+              location: "East Seawall · 07:26",
+              text: [
+                "You jot the plate number into your notebook. Through the misted windshield, the passenger watches you until the van clears the viaduct.",
+                "You have a concrete lead, though someone at VCPW now knows a Ledger reporter was on the seawall."
+              ],
+              isEndOfDay: true
+            }
+          ]
+        },
+        {
+          dayNumber: 2,
+          title: "The Reception Desk",
+          tag: "VCPW & Civic Interiors",
+          endNote: "Prototype complete — ready for sealed story injection. Open Menu to load your sealed 14-day story.json when ready.",
+          beats: [
+            {
+              id: "d2_b1",
+              sceneId: "loc_lobby",
+              imageSrc: null,
+              location: "VCPW Main Lobby · 10:40",
+              text: [
+                "Rain streaks the tall industrial glass of VCPW's waterfront headquarters. Inside, the concrete pillars make footsteps echo twice.",
+                "A warm amber lamp glows on the reception counter—the only soft light in the hall."
+              ],
+              nextBeat: "d2_b2"
+            },
+            {
+              id: "d2_b2",
+              sceneId: "loc_lobby",
+              imageSrc: null,
+              location: "VCPW Main Lobby · 10:44",
+              text: [
+                "The receptionist glances at your Municipal Ledger card and slides a visitor log across the marble.",
+                "\"Public Relations is expecting you on the fourth floor,\" she says politely. \"Though they asked if you could leave your briefcase at the desk.\""
+              ],
+              addPerson: {
+                id: "person_dummy_reception",
+                name: "Lobby receptionist",
+                role: "VCPW Headquarters (dummy contact)",
+                day: 2,
+                description: "Polite, procedural, and unusually attentive to visitor briefcases."
+              },
+              nextBeat: "d2_b3"
+            },
+            {
+              id: "d2_b3",
+              sceneId: "loc_lobby",
+              imageSrc: null,
+              location: "VCPW Main Lobby · 10:46",
+              text: [
+                "The folded worksheet from yesterday is still inside your briefcase. The elevator doors chime open behind the pillars."
+              ],
+              choices: [
+                {
+                  label: "Decline politely and keep the briefcase with you",
+                  nextBeat: "d2_end_keep",
+                  proofDelta: 10,
+                  attentionDelta: 10,
+                  setFlags: { kept_briefcase: true },
+                  addClue: {
+                    id: "clue_dummy_visitor",
+                    title: "Flagged visitor badge",
+                    day: 2,
+                    description: "Dummy test clue: Your temporary pass was stamped with an internal routing code instead of standard press clearance."
+                  }
+                },
+                {
+                  label: "Leave the briefcase and carry only your pocket notebook",
+                  nextBeat: "d2_end_leave",
+                  proofDelta: 5,
+                  attentionDelta: -5,
+                  setFlags: { left_briefcase: true }
+                },
+                {
+                  label: "Ask casually about the white maintenance van from Sector Four",
+                  requiresFlag: "noted_van_plate",
+                  nextBeat: "d2_end_keep",
+                  proofDelta: 15,
+                  attentionDelta: 15,
+                  setFlags: { pressed_reception: true }
+                }
+              ]
+            },
+            {
+              id: "d2_end_keep",
+              sceneId: "loc_lobby",
+              imageSrc: null,
+              location: "VCPW Main Lobby · 10:49",
+              text: [
+                "\"Just standard trade-press notes,\" you say. She smiles without pressing further, though she taps a quiet extension on her desk phone as you step into the elevator."
+              ],
+              isEndOfDay: true
+            },
+            {
+              id: "d2_end_leave",
+              sceneId: "loc_lobby",
+              imageSrc: null,
+              location: "VCPW Main Lobby · 10:49",
+              text: [
+                "You set the case behind the counter and take the stairs to the fourth floor. Lowering their guard buys you room to listen—even if you'll be watching the clock."
+              ],
+              isEndOfDay: true
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY_STATE = "breakwater_state_v1";
+    const STORAGE_KEY_STORY = "breakwater_custom_story_v1";
+    const STORAGE_KEY_PLAYTEST = "breakwater_playtest_v1";
+
+    let storyData = loadSavedStory() || DEFAULT_STORY_DATA;
+
+    function createInitialState() {
+      const firstDay = storyData.days[0];
+      return {
+        dayIndex: 0,
+        beatId: firstDay.beats[0].id,
+        proof: 0,
+        attention: 0,
+        flags: {},
+        clues: [],
+        people: [],
+        hasUnreadDossier: false,
+        dayLocked: false,
+        lastCompletedDate: null
+      };
+    }
+
+    function loadSavedStory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STORY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          return parsed;
+        }
+      } catch (err) {
+        // Ignore corrupted custom story and fall back to default
+      }
+      return null;
+    }
+
+    // The player's own calendar date (YYYY-MM-DD). toISOString() would give the UTC
+    // date, which in the Americas rolls over in the afternoon or evening.
+    function localDateStr(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    // Daily gate: once the player's local date has moved past the day they filed,
+    // open the next dispatch. Returns true if the state changed.
+    function advanceDayIfNewDate(state) {
+      if (!state.dayLocked || !state.lastCompletedDate) return false;
+      if (localDateStr() === state.lastCompletedDate) return false;
+      if (state.dayIndex + 1 >= storyData.days.length) return false;
+      state.dayIndex += 1;
+      state.beatId = storyData.days[state.dayIndex].beats[0].id;
+      state.dayLocked = false;
+      return true;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_STATE);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.dayIndex === "number" && storyData.days[parsed.dayIndex]) {
+          if (!parsed.flags || typeof parsed.flags !== "object") parsed.flags = {};
+          advanceDayIfNewDate(parsed);
+          return parsed;
+        }
+      } catch (err) {
+        // Fallback to clean state
+      }
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(gameState));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    let gameState = loadState();
+    let activeDossierTab = "evidence";
+
+    /* ==========================================================================
+       4. PROCEDURAL 320x180 ANTONIONI PIXEL-ART RENDERER (ALL 15 SCENES)
+       Reusable integer pixel helpers, 2x2 Bayer dithering, deterministic
+       weathering noise, lazy offscreen caching, and ultra-subtle animation.
+       ========================================================================== */
+    const canvas = document.getElementById("scene-canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    const galleryCanvas = document.getElementById("gallery-canvas");
+    const galleryCtx = galleryCanvas.getContext("2d");
+    galleryCtx.imageSmoothingEnabled = false;
+
+    const W = 320;
+    const H = 180;
+    const imageCache = {};
+    const staticSceneCache = {};
+    let currentSceneId = "loc_seawall";
+    let currentImageSrc = null;
+    let galleryOpen = false;
+    let galleryIndex = 0;
+    let animFrameId = null;
+
+    const BAYER2 = [
+      [0, 2],
+      [3, 1]
+    ];
+
+    function px(g, x, y, color) {
+      g.fillStyle = color;
+      g.fillRect(x | 0, y | 0, 1, 1);
+    }
+
+    function rect(g, x, y, w, h, color) {
+      if (w <= 0 || h <= 0) return;
+      g.fillStyle = color;
+      g.fillRect(x | 0, y | 0, w | 0, h | 0);
+    }
+
+    function linePx(g, x0, y0, x1, y1, color) {
+      x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0;
+      g.fillStyle = color;
+      let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+      let dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+      let err = dx + dy;
+      while (true) {
+        g.fillRect(x0, y0, 1, 1);
+        if (x0 === x1 && y0 === y1) break;
+        const e2 = 2 * err;
+        if (e2 >= dy) { err += dy; x0 += sx; }
+        if (e2 <= dx) { err += dx; y0 += sy; }
+      }
+    }
+
+    function ellipsePx(g, cx, cy, rx, ry, color) {
+      g.fillStyle = color;
+      const rx2 = rx * rx, ry2 = ry * ry;
+      for (let dy = -ry; dy <= ry; dy++) {
+        for (let dx = -rx; dx <= rx; dx++) {
+          if ((dx * dx) / rx2 + (dy * dy) / ry2 <= 1) {
+            g.fillRect((cx + dx) | 0, (cy + dy) | 0, 1, 1);
+          }
+        }
+      }
+    }
+
+    function ditherGradV2(g, x, y, w, h, stops) {
+      const n = stops.length - 1;
+      for (let row = 0; row < h; row++) {
+        const pos = (row / Math.max(1, h - 1)) * n;
+        const idx = Math.min(n - 1, Math.floor(pos));
+        const frac = pos - idx;
+        const cA = stops[idx];
+        const cB = stops[idx + 1];
+        const threshold = Math.floor(frac * 4);
+        const py = (y + row) | 0;
+        const bRow = BAYER2[py & 1];
+        for (let col = 0; col < w; col++) {
+          const pxX = (x + col) | 0;
+          g.fillStyle = bRow[pxX & 1] < threshold ? cB : cA;
+          g.fillRect(pxX, py, 1, 1);
+        }
+      }
+    }
+
+    function ditherRect2(g, x, y, w, h, color, density) {
+      g.fillStyle = color;
+      const x0 = x | 0, y0 = y | 0, w0 = w | 0, h0 = h | 0;
+      for (let row = 0; row < h0; row++) {
+        const py = y0 + row;
+        const bRow = BAYER2[py & 1];
+        for (let col = 0; col < w0; col++) {
+          const pxX = x0 + col;
+          if (bRow[pxX & 1] < density) {
+            g.fillRect(pxX, py, 1, 1);
+          }
+        }
+      }
+    }
+
+    function ditherCone2(g, topX, topY, topW, botX, botY, botW, color, maxDensity) {
+      g.fillStyle = color;
+      const h = Math.max(1, (botY - topY) | 0);
+      for (let row = 0; row < h; row++) {
+        const t = row / h;
+        const lx = Math.round(topX + (botX - topX) * t);
+        const lw = Math.round(topW + (botW - topW) * t);
+        const py = (topY + row) | 0;
+        const bRow = BAYER2[py & 1];
+        const rowDens = Math.max(1, Math.round(maxDensity * (1 - t * 0.5)));
+        for (let col = 0; col < lw; col++) {
+          const edgeDist = Math.min(col, lw - 1 - col);
+          const edgeFactor = Math.min(1, edgeDist / Math.max(1, lw * 0.25));
+          const d = Math.round(rowDens * edgeFactor);
+          const pxX = lx + col;
+          if (pxX >= 0 && pxX < W && bRow[pxX & 1] < d) {
+            g.fillRect(pxX, py, 1, 1);
+          }
+        }
+      }
+    }
+
+    function stippleRect(g, x, y, w, h, color, step, seed) {
+      g.fillStyle = color;
+      for (let py = y; py < y + h; py++) {
+        for (let pxX = x; pxX < x + w; pxX++) {
+          const hash = ((pxX * 374761393 + py * 668265263 + seed * 1442695041) >>> 0) % 100;
+          if (hash < step) {
+            g.fillRect(pxX, py, 1, 1);
+          }
+        }
+      }
+    }
+
+    function drawFigure(g, fx, fy, coatColor, edgeColor) {
+      rect(g, fx + 2, fy, 3, 3, "#C2AB96");
+      rect(g, fx + 2, fy, 3, 1, "#221D1B");
+      rect(g, fx + 1, fy + 3, 5, 14, coatColor || "#171C20");
+      rect(g, fx, fy + 6, 7, 11, coatColor || "#171C20");
+      rect(g, fx + 1, fy + 3, 2, 9, edgeColor || "#2A343B");
+      rect(g, fx + 1, fy + 17, 2, 8, "#101417");
+      rect(g, fx + 4, fy + 17, 2, 8, "#101417");
+      ditherRect2(g, fx - 2, fy + 24, 11, 3, "#0E1215", 2);
+    }
+
+    function makeOffscreen() {
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const g = off.getContext("2d");
+      g.imageSmoothingEnabled = false;
+      return { off, g };
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. loc_seawall — East Seawall
+    // -------------------------------------------------------------------------
+    function build_loc_seawall() {
+      const { off, g } = makeOffscreen();
+      ditherGradV2(g, 0, 0, W, 94, ["#2E3B44", "#404F59", "#556670", "#6E7F88", "#8A99A0", "#A6B1B4", "#B9C1C0"]);
+      ditherRect2(g, 38, 16, 48, 18, "#C7CECC", 1);
+      ditherRect2(g, 48, 20, 28, 12, "#D6DCD8", 2);
+      ditherRect2(g, 0, 78, W, 16, "#B0B9BA", 1);
+
+      function drawPylon(cx, baseY, h, col) {
+        linePx(g, cx - 3, baseY, cx - 1, baseY - h, col);
+        linePx(g, cx + 3, baseY, cx + 1, baseY - h, col);
+        rect(g, cx - 5, baseY - h + 3, 11, 1, col);
+        rect(g, cx - 4, baseY - h + 7, 9, 1, col);
+        px(g, cx, baseY - h - 1, col);
+      }
+      drawPylon(26, 89, 14, "#7E8D95");
+      drawPylon(58, 89, 17, "#6E7E87");
+      drawPylon(94, 89, 19, "#5E6E77");
+      linePx(g, 30, 78, 54, 76, "#83929A");
+      linePx(g, 62, 75, 90, 74, "#75848C");
+
+      rect(g, 0, 89, 122, 4, "#4C5860");
+      rect(g, 118, 87, 202, 6, "#374249");
+      rect(g, 118, 87, 202, 1, "#5C6A73");
+
+      // Storage tanks
+      rect(g, 126, 75, 20, 12, "#94723C");
+      rect(g, 126, 75, 4, 12, "#B08B4D");
+      ditherRect2(g, 130, 75, 4, 12, "#B08B4D", 2);
+      rect(g, 143, 75, 3, 12, "#6E5228");
+      rect(g, 127, 74, 18, 1, "#C29E5E");
+      rect(g, 149, 77, 16, 10, "#8F4430");
+      rect(g, 149, 77, 3, 10, "#AD563E");
+      rect(g, 162, 77, 3, 10, "#632D1F");
+
+      // Turbine hall
+      rect(g, 170, 68, 56, 19, "#48545C");
+      rect(g, 170, 68, 56, 1, "#72818A");
+      rect(g, 178, 62, 38, 6, "#536068");
+      for (let wx = 181; wx <= 212; wx += 4) {
+        rect(g, wx, 64, 2, 2, (wx % 8 === 1) ? "#D8A44C" : "#273137");
+      }
+      for (let rx = 174; rx <= 218; rx += 5) {
+        rect(g, rx, 70, 1, 16, "#39444B");
+        rect(g, rx + 1, 70, 1, 16, "#596770");
+      }
+      rect(g, 176, 75, 14, 2, "#C79644");
+      rect(g, 196, 75, 10, 2, "#C79644");
+
+      // Twin hyperbolic cooling towers
+      function drawCoolingTower(cx, baseY, h, topW, botW) {
+        for (let i = 0; i < h; i++) {
+          const t = i / h;
+          const waist = Math.sin(t * Math.PI) * 3.2;
+          const w = Math.round(topW + (botW - topW) * t - waist);
+          const x = Math.round(cx - w / 2);
+          const y = baseY - h + i;
+          rect(g, x, y, w, 1, "#5A6770");
+          rect(g, x, y, Math.max(2, Math.floor(w * 0.24)), 1, "#798790");
+          rect(g, x + w - Math.max(2, Math.floor(w * 0.28)), y, Math.max(2, Math.floor(w * 0.28)), 1, "#3B464E");
+        }
+        rect(g, Math.round(cx - topW / 2), baseY - h, topW, 1, "#8E9CA4");
+      }
+      drawCoolingTower(242, 87, 29, 13, 23);
+      drawCoolingTower(265, 87, 25, 11, 19);
+
+      // Smokestack
+      for (let sy = 28; sy < 87; sy++) {
+        const w = sy < 48 ? 4 : sy < 68 ? 5 : 6;
+        const x = 282 - Math.floor(w / 2);
+        const stripe = Math.floor((sy - 28) / 6) % 2;
+        rect(g, x, sy, w, 1, stripe === 0 ? "#B84D35" : "#CDD2CE");
+        rect(g, x + w - 2, sy, 2, 1, stripe === 0 ? "#7D3222" : "#8F999C");
+      }
+
+      // Cranes
+      function drawCrane(bx, by, h) {
+        const topY = by - h;
+        linePx(g, bx - 4, by, bx - 1, topY, "#364148");
+        linePx(g, bx + 4, by, bx + 1, topY, "#364148");
+        linePx(g, bx - 3, by - 7, bx + 3, by - 14, "#47545C");
+        linePx(g, bx, topY, bx - 16, topY - 6, "#B86040");
+        linePx(g, bx, topY + 1, bx + 9, topY + 3, "#47545C");
+        linePx(g, bx - 14, topY - 5, bx - 14, topY + 14, "#293238");
+      }
+      drawCrane(301, 87, 32);
+      drawCrane(314, 87, 25);
+
+      const dockLights = [138, 174, 214, 254, 294];
+      for (const lx of dockLights) {
+        px(g, lx, 86, "#F0C46B");
+        px(g, lx, 87, "#B88C42");
+      }
+
+      ditherGradV2(g, 0, 93, W, 35, ["#32434C", "#293942", "#212F38", "#19252D"]);
+      for (let ry = 95; ry < 118; ry += 2) {
+        rect(g, 280 + ((ry % 4) - 1), ry, 3 + (ry % 3), 1, ry % 4 === 1 ? "#8A3E2D" : "#5F2D23");
+      }
+      for (const lx of dockLights) {
+        for (let i = 0; i < 4; i++) {
+          rect(g, lx - 1, 95 + i * 4, 2, 1, i < 2 ? "#B88E46" : "#6E5A35");
+        }
+      }
+
+      // Barge & pilings
+      rect(g, 82, 102, 22, 3, "#212A30");
+      rect(g, 84, 101, 18, 1, "#4B5860");
+      rect(g, 96, 99, 5, 2, "#39444B");
+      px(g, 98, 98, "#C96A46");
+      for (const [pxX, pyY, ph] of [[18, 100, 14], [32, 102, 12], [46, 101, 13]]) {
+        rect(g, pxX, pyY, 3, ph, "#1F282E");
+        rect(g, pxX, pyY, 1, ph, "#3B474F");
+      }
+
+      // Seawall & promenade
+      ditherGradV2(g, 0, 128, W, 52, ["#384249", "#2D363C", "#232B30", "#1A2126"]);
+      stippleRect(g, 0, 131, W, 10, "#526068", 8, 11);
+      rect(g, 0, 125, W, 4, "#56636C");
+      rect(g, 0, 125, W, 1, "#7B8A93");
+      rect(g, 0, 129, W, 2, "#161C20");
+      for (const [x0, y0, x1, y1] of [[20, 131, 0, 162], [78, 131, 38, 180], [146, 131, 134, 180], [214, 131, 242, 180], [278, 131, 319, 164]]) {
+        linePx(g, x0, y0, x1, y1, "#181E22");
+        linePx(g, x0 + 1, y0, x1 + 1, y1, "#434F57");
+      }
+      rect(g, 0, 113, W, 1, "#7E8C94");
+      rect(g, 0, 114, W, 1, "#3E4A52");
+      rect(g, 0, 119, W, 1, "#55636B");
+      for (let rx = 10; rx < W; rx += 24) {
+        rect(g, rx, 113, 2, 13, "#2E383F");
+        rect(g, rx, 113, 1, 12, "#67757E");
+        linePx(g, rx, 130, rx + 7, 136, "#1B2226");
+      }
+
+      // Bollard & lamp
+      rect(g, 48, 124, 12, 17, "#242C32");
+      rect(g, 48, 124, 3, 17, "#46525A");
+      rect(g, 46, 122, 16, 3, "#58656E");
+      rect(g, 44, 137, 20, 4, "#877350");
+      rect(g, 262, 42, 3, 102, "#364148");
+      rect(g, 262, 42, 1, 102, "#58656E");
+      linePx(g, 262, 42, 244, 38, "#4A565E");
+      rect(g, 238, 37, 8, 3, "#54626A");
+      rect(g, 239, 40, 6, 2, "#E8BA61");
+      ditherCone2(g, 238, 42, 8, 206, 152, 72, "#C79B52", 1);
+
+      drawFigure(g, 104, 104, "#171C20", "#293239");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. loc_intake — Coastal Intake Station
+    // -------------------------------------------------------------------------
+    function build_loc_intake() {
+      const { off, g } = makeOffscreen();
+      ditherGradV2(g, 0, 0, W, 68, ["#2B363E", "#3D4B54", "#55656E", "#73838B", "#8F9DA3"]);
+      ditherRect2(g, 0, 52, W, 16, "#9AA6AB", 1);
+
+      // Low brutalist concrete sluice superstructure spanning the frame
+      rect(g, 0, 48, W, 66, "#46525A");
+      rect(g, 0, 48, W, 2, "#73828A"); // top parapet highlight
+      rect(g, 0, 50, W, 2, "#2A3339");
+      // Upper concrete control housing (left)
+      rect(g, 24, 32, 92, 16, "#3C474F");
+      rect(g, 24, 32, 92, 1, "#6A7880");
+      rect(g, 32, 37, 22, 4, "#232B30");
+      rect(g, 58, 37, 22, 4, "#232B30");
+      rect(g, 84, 37, 22, 4, "#232B30");
+      rect(g, 34, 38, 6, 2, "#C79B52"); // faint interior lamp
+      // Concrete weathering & rust water streaks
+      stippleRect(g, 0, 52, W, 60, "#343E45", 10, 19);
+      stippleRect(g, 0, 52, W, 60, "#5C6A72", 6, 29);
+
+      // 4 deep vertical spillway arches with steel intake grates
+      for (let i = 0; i < 4; i++) {
+        const ax = 22 + i * 74;
+        rect(g, ax, 64, 52, 50, "#141A1E");
+        rect(g, ax, 64, 52, 4, "#222A30");
+        // Rust-ochre water stains down concrete piers
+        ditherRect2(g, ax - 6, 68, 6, 46, "#8A4630", 2);
+        ditherRect2(g, ax + 52, 72, 5, 42, "#7D3E2B", 1);
+        // Vertical steel intake grate bars
+        for (let gx = ax + 5; gx < ax + 50; gx += 6) {
+          rect(g, gx, 68, 2, 46, "#2A333A");
+          rect(g, gx, 68, 1, 46, "#4A565E");
+        }
+        rect(g, ax, 86, 52, 2, "#323D44");
+      }
+
+      // Faded ochre safety stripes along concrete apron
+      rect(g, 0, 112, W, 6, "#58656E");
+      rect(g, 0, 112, W, 1, "#829098");
+      for (let sx = 4; sx < W; sx += 16) {
+        rect(g, sx, 114, 8, 3, "#A88240");
+        rect(g, sx + 8, 114, 8, 3, "#262F35");
+      }
+
+      // Dark tidal water & concrete foreground catwalk
+      ditherGradV2(g, 0, 118, W, 44, ["#1C2930", "#162229", "#111B21", "#0D151A"]);
+      // Reflections of sluice piers
+      for (let i = 0; i < 4; i++) {
+        const ax = 22 + i * 74;
+        ditherRect2(g, ax, 118, 52, 24, "#0C1216", 2);
+      }
+
+      // Foreground concrete apron & railing
+      rect(g, 0, 154, W, 26, "#262F35");
+      rect(g, 0, 154, W, 2, "#54626A");
+      stippleRect(g, 0, 156, W, 24, "#1B2226", 9, 44);
+      rect(g, 0, 144, W, 1, "#6C7A82");
+      for (let rx = 14; rx < W; rx += 32) {
+        rect(g, rx, 144, 2, 11, "#2D373E");
+      }
+
+      // Bulkhead lamp fixture on pier 2
+      rect(g, 156, 56, 5, 4, "#2A3339");
+      rect(g, 157, 57, 3, 2, "#E8BA61");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. loc_drydock — Berth 4 Drydock
+    // -------------------------------------------------------------------------
+    function build_loc_drydock() {
+      const { off, g } = makeOffscreen();
+      ditherGradV2(g, 0, 0, W, 96, ["#192127", "#232E36", "#313F48", "#44535C", "#5B6B73"]);
+
+      // Stepped concrete drydock basin walls (left & right)
+      rect(g, 0, 74, 52, 106, "#2E383F");
+      rect(g, 0, 74, 52, 2, "#5A6870");
+      rect(g, 24, 96, 36, 84, "#252E34");
+      rect(g, 24, 96, 36, 1, "#4B5860");
+      rect(g, 268, 74, 52, 106, "#2A343B");
+      rect(g, 268, 74, 52, 2, "#55636B");
+      rect(g, 256, 96, 40, 84, "#212A30");
+
+      // Concrete basin floor & heavy keel blocks
+      ditherGradV2(g, 48, 148, 224, 32, ["#252E34", "#1D2429", "#151B1F"]);
+      for (let kx = 88; kx <= 220; kx += 22) {
+        rect(g, kx, 144, 10, 10, "#141A1E");
+        rect(g, kx, 144, 10, 1, "#3B474F");
+      }
+
+      // Towering riveted dark-steel ship hull centered in basin
+      rect(g, 64, 24, 192, 120, "#1B2328");
+      rect(g, 64, 24, 192, 3, "#4A5860"); // gunwale rim
+      // Curved bow/hull bottom bevels
+      for (let i = 0; i < 18; i++) {
+        rect(g, 64 + i, 126 + i, 192 - i * 2, 1, i < 10 ? "#5E2B20" : "#441E16"); // rust anti-fouling lower hull
+      }
+      // Rust-ochre waterline band & hull plate seams
+      rect(g, 64, 108, 192, 18, "#6E3326");
+      rect(g, 64, 108, 192, 2, "#9A4A36");
+      for (let hy = 38; hy < 108; hy += 14) {
+        rect(g, 64, hy, 192, 1, "#12181C");
+        rect(g, 64, hy + 1, 192, 1, "#2A343B");
+      }
+      for (let hx = 88; hx < 250; hx += 28) {
+        rect(g, hx, 27, 1, 81, "#12181C");
+      }
+      stippleRect(g, 66, 28, 188, 98, "#29333A", 6, 71);
+
+      // Geometric scaffolding & ladder towers flanking the hull
+      function drawScaffold(sx, sy, sw, sh) {
+        rect(g, sx, sy, 2, sh, "#3E4A52");
+        rect(g, sx + sw - 2, sy, 2, sh, "#3E4A52");
+        for (let py = sy + 12; py < sy + sh; py += 16) {
+          rect(g, sx, py, sw, 2, "#54626A");
+          linePx(g, sx + 2, py, sx + sw - 3, py - 14, "#313C43");
+        }
+      }
+      drawScaffold(44, 48, 24, 102);
+      drawScaffold(252, 54, 24, 96);
+
+      // Two sodium-amber floodlight towers
+      rect(g, 34, 26, 2, 48, "#3B474F");
+      rect(g, 32, 24, 7, 4, "#5A6870");
+      rect(g, 33, 28, 5, 2, "#F0C46B");
+      rect(g, 284, 26, 2, 48, "#3B474F");
+      rect(g, 281, 24, 7, 4, "#5A6870");
+      rect(g, 282, 28, 5, 2, "#F0C46B");
+
+      // Tiny solitary worker silhouette on basin floor
+      drawFigure(g, 114, 134, "#111619", "#283238");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. loc_substation — Hillside Transformer Yard
+    // -------------------------------------------------------------------------
+    function build_loc_substation() {
+      const { off, g } = makeOffscreen();
+      // Pale dusk Bayer-dithered sky
+      ditherGradV2(g, 0, 0, W, 118, ["#1B252E", "#283642", "#3B4B57", "#596870", "#7F8B8F", "#A69E92"]);
+
+      // Distant hillside silhouette
+      rect(g, 0, 108, W, 14, "#232B31");
+      rect(g, 0, 120, W, 60, "#1A2024");
+      stippleRect(g, 0, 122, W, 58, "#293238", 9, 83); // gravel yard
+
+      // Tall steel lattice transmission pylons
+      function drawBigPylon(cx, baseY, h) {
+        linePx(g, cx - 12, baseY, cx - 3, baseY - h, "#1E262B");
+        linePx(g, cx + 12, baseY, cx + 3, baseY - h, "#1E262B");
+        rect(g, cx - 22, baseY - h + 10, 45, 2, "#242D33");
+        rect(g, cx - 18, baseY - h + 26, 37, 2, "#242D33");
+        for (let py = baseY - 12; py > baseY - h + 12; py -= 14) {
+          linePx(g, cx - 8, py, cx + 8, py - 12, "#2A343B");
+          linePx(g, cx + 8, py, cx - 8, py - 12, "#2A343B");
+        }
+        // Ceramic insulator drops
+        for (const ox of [-20, 20, -16, 16]) {
+          rect(g, cx + ox, baseY - h + 12, 2, 7, "#6E7D85");
+        }
+      }
+      drawBigPylon(96, 122, 86);
+      drawBigPylon(228, 122, 94);
+      // Overhead transmission cables
+      linePx(g, 0, 48, 76, 52, "#283238");
+      linePx(g, 116, 52, 208, 44, "#283238");
+      linePx(g, 248, 44, 319, 48, "#283238");
+
+      // Finned grey transformers & control box
+      for (const tx of [48, 134, 184]) {
+        rect(g, tx, 94, 34, 28, "#364148");
+        rect(g, tx, 94, 34, 2, "#5B6971");
+        for (let fx = tx + 3; fx < tx + 32; fx += 4) {
+          rect(g, fx, 98, 2, 20, "#232B30");
+        }
+        // Ceramic bushings on top
+        rect(g, tx + 6, 84, 3, 10, "#8A98A0");
+        rect(g, tx + 15, 84, 3, 10, "#8A98A0");
+        rect(g, tx + 24, 84, 3, 10, "#8A98A0");
+      }
+      // Control cabinet (right)
+      rect(g, 266, 104, 22, 20, "#3D4850");
+      rect(g, 266, 104, 22, 1, "#66747C");
+
+      // Chain-link diamond-mesh perimeter fence in immediate foreground
+      rect(g, 0, 126, W, 2, "#46525A"); // top rail
+      for (let fp = 28; fp < W; fp += 64) {
+        rect(g, fp, 126, 3, 54, "#2E383F");
+        rect(g, fp, 126, 1, 54, "#58666E");
+      }
+      for (let fx = -40; fx < W + 40; fx += 12) {
+        linePx(g, fx, 128, fx + 52, 180, "#29333A");
+        linePx(g, fx + 52, 128, fx, 180, "#29333A");
+      }
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. loc_ferry_pier — North Basin Ferry Slip
+    // -------------------------------------------------------------------------
+    function build_loc_ferry_pier() {
+      const { off, g } = makeOffscreen();
+      ditherGradV2(g, 0, 0, W, 86, ["#1A232A", "#27343D", "#3B4B55", "#566770", "#76868E"]);
+      // Distant misty headland
+      rect(g, 0, 78, 138, 8, "#47565F");
+      rect(g, 20, 74, 84, 4, "#52626B");
+
+      // Dark glassy harbour water
+      ditherGradV2(g, 0, 86, W, 94, ["#26353E", "#1D2A32", "#162128", "#10181D"]);
+
+      // Long empty concrete jetty in deep one-point perspective
+      for (let y = 86; y < H; y++) {
+        const t = (y - 86) / (H - 86);
+        const leftX = Math.round(138 - t * 138);
+        const rightX = Math.round(166 + t * 154);
+        const col = y < 110 ? "#48545C" : y < 140 ? "#3A444B" : "#2D363C";
+        rect(g, leftX, y, rightX - leftX, 1, col);
+        px(g, leftX, y, "#6E7D85"); // crisp concrete edge
+      }
+      // Perspective slab seams
+      linePx(g, 152, 86, 148, 180, "#1E252A");
+      rect(g, 96, 114, 128, 1, "#232B30");
+      rect(g, 48, 144, 224, 1, "#1D2429");
+
+      // Heavy iron mooring bollards receding along left edge
+      const bollards = [[116, 98, 4, 6], [92, 112, 6, 9], [58, 132, 9, 13], [18, 156, 12, 17]];
+      for (const [bx, by, bw, bh] of bollards) {
+        rect(g, bx, by, bw, bh, "#1A2024");
+        rect(g, bx, by, Math.max(1, Math.floor(bw * 0.3)), bh, "#424E56");
+        rect(g, bx - 1, by, bw + 2, 2, "#5E6C74");
+      }
+
+      // Mid-century glass-and-steel waiting shelter on the right
+      rect(g, 212, 74, 92, 5, "#3E4A52"); // cantilevered concrete roof
+      rect(g, 212, 74, 92, 1, "#72818A");
+      rect(g, 220, 79, 76, 48, "#293942"); // glass back wall
+      ditherRect2(g, 222, 81, 72, 44, "#4C626E", 1);
+      // Steel shelter mullions
+      for (const mx of [220, 244, 268, 294]) {
+        rect(g, mx, 79, 2, 48, "#1E262B");
+      }
+      // Cold pale overhead bulb & light pool
+      rect(g, 254, 79, 6, 2, "#E4EEF2");
+      ditherCone2(g, 252, 81, 10, 224, 136, 68, "#A6BCC4", 1);
+      // Empty timber bench inside shelter
+      rect(g, 232, 112, 46, 3, "#5C4736");
+      rect(g, 236, 115, 2, 10, "#1C2328");
+      rect(g, 272, 115, 2, 10, "#1C2328");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. loc_lobby — VCPW Main Lobby
+    // -------------------------------------------------------------------------
+    function build_loc_lobby() {
+      const { off, g } = makeOffscreen();
+      ditherGradV2(g, 134, 14, 174, 110, ["#48565F", "#5C6B73", "#738289", "#8E9B9F"]);
+      rect(g, 136, 92, 42, 32, "#38444B");
+      rect(g, 184, 84, 36, 40, "#3E4B52");
+      rect(g, 226, 90, 44, 34, "#354148");
+      rect(g, 274, 80, 34, 44, "#3A464D");
+      linePx(g, 260, 90, 264, 58, "#4A5860");
+      linePx(g, 264, 58, 246, 64, "#5A6870");
+      for (const [sx, sy, sl] of [[152, 24, 18], [168, 40, 22], [198, 22, 26], [248, 26, 24], [292, 20, 28]]) {
+        linePx(g, sx, sy, sx, sy + sl, "#7D8C93");
+      }
+      rect(g, 134, 14, 174, 2, "#20282D");
+      rect(g, 134, 52, 174, 2, "#20282D");
+      rect(g, 134, 90, 174, 2, "#20282D");
+      rect(g, 134, 122, 174, 2, "#1A2126");
+      for (const mx of [174, 218, 262]) {
+        rect(g, mx, 14, 2, 110, "#1E262B");
+        rect(g, mx, 14, 1, 110, "#46545C");
+      }
+
+      // Walnut slat wall
+      rect(g, 18, 14, 102, 110, "#2E2018");
+      for (let wx = 20; wx < 118; wx += 3) {
+        rect(g, wx, 15, 2, 108, "#422E21");
+        rect(g, wx, 15, 1, 108, "#523929");
+      }
+      const brass = "#C79B52";
+      linePx(g, 34, 42, 36, 50, brass); linePx(g, 39, 42, 37, 50, brass);
+      rect(g, 44, 42, 5, 1, brass); rect(g, 44, 42, 1, 9, brass); rect(g, 44, 50, 5, 1, brass);
+      rect(g, 53, 42, 1, 9, brass); rect(g, 53, 42, 5, 1, brass); rect(g, 57, 42, 1, 5, brass); rect(g, 53, 46, 5, 1, brass);
+      rect(g, 62, 42, 1, 9, brass); rect(g, 68, 42, 1, 9, brass); linePx(g, 63, 50, 65, 46, brass); linePx(g, 67, 50, 65, 46, brass);
+
+      // Clock
+      rect(g, 89, 40, 9, 1, brass); rect(g, 89, 52, 9, 1, brass);
+      rect(g, 87, 42, 1, 9, brass); rect(g, 99, 42, 1, 9, brass);
+      rect(g, 89, 42, 9, 9, "#D8D3C7");
+      linePx(g, 93, 46, 93, 43, "#1C2327");
+      linePx(g, 93, 46, 96, 46, "#1C2327");
+
+      // Ceiling & light coves
+      rect(g, 0, 0, W, 15, "#161C20");
+      rect(g, 34, 6, 58, 3, "#101518"); rect(g, 36, 7, 54, 1, "#C5D0D4");
+      rect(g, 154, 6, 58, 3, "#101518"); rect(g, 156, 7, 54, 1, "#C5D0D4");
+
+      // Terrazzo floor
+      ditherGradV2(g, 0, 124, W, 56, ["#2B3338", "#242C31", "#1D2429", "#161C20"]);
+      stippleRect(g, 0, 126, W, 54, "#3B464D", 5, 17);
+      for (const [x0, y0, x1, y1] of [[134, 124, 66, 180], [174, 124, 144, 180], [218, 124, 222, 180], [262, 124, 300, 180]]) {
+        linePx(g, x0, y0, x1, y1, "#181E22");
+      }
+      ditherRect2(g, 142, 126, 156, 26, "#4A5A64", 1);
+
+      // Fluted concrete pillars
+      for (const [cx, cw] of [[0, 18], [120, 14], [306, 14]]) {
+        rect(g, cx, 0, cw, H, "#283238");
+        rect(g, cx, 0, 1, H, "#4C5A62");
+        for (let rx = cx + 3; rx < cx + cw - 2; rx += 3) {
+          rect(g, rx, 0, 1, H, "#1D2429");
+          rect(g, rx + 1, 0, 1, H, "#37434B");
+        }
+      }
+
+      // Counter, lamp, bench, visitor
+      rect(g, 42, 108, 92, 30, "#1D2429");
+      stippleRect(g, 44, 110, 88, 26, "#323D45", 6, 53);
+      rect(g, 42, 108, 92, 4, "#4B3224");
+      rect(g, 40, 106, 96, 2, "#8A98A0");
+      rect(g, 58, 104, 8, 2, "#B5863C");
+      linePx(g, 62, 104, 59, 96, "#8F692E");
+      rect(g, 57, 92, 12, 4, "#C79B52");
+      rect(g, 59, 96, 8, 1, "#FFF2C9");
+      rect(g, 224, 134, 54, 4, "#3B2820");
+      rect(g, 224, 138, 54, 1, "#9BA8B0");
+      rect(g, 228, 139, 2, 11, "#7E8C94");
+      rect(g, 272, 139, 2, 11, "#7E8C94");
+      drawFigure(g, 194, 104, "#1B2227", "#2D3840");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. loc_boardroom — Executive Viewing Room
+    // -------------------------------------------------------------------------
+    function build_loc_boardroom() {
+      const { off, g } = makeOffscreen();
+      // Floor-to-ceiling window framing Port Varenna's grey industrial skyline
+      ditherGradV2(g, 16, 20, 288, 88, ["#3A4750", "#52616B", "#6D7C84", "#8D9B9F", "#AAB5B7"]);
+      // Harbour & distant VCPW towers through glass
+      rect(g, 16, 88, 288, 20, "#2C3B44");
+      rect(g, 38, 76, 48, 12, "#46545C");
+      rect(g, 116, 70, 38, 18, "#3F4C54");
+      // Distant twin cooling towers & smokestack
+      rect(g, 196, 66, 16, 22, "#54626A");
+      rect(g, 218, 69, 14, 19, "#54626A");
+      rect(g, 244, 48, 4, 40, "#8F4430");
+
+      // Acoustic slatted ceiling
+      rect(g, 0, 0, W, 22, "#192024");
+      for (let cx = 8; cx < W; cx += 8) {
+        linePx(g, cx, 0, cx + (cx - 160) * 0.12, 22, "#283238");
+      }
+      rect(g, 0, 20, W, 2, "#39444B");
+
+      // Side walls & window mullions
+      rect(g, 0, 22, 16, 158, "#1F272C");
+      rect(g, 304, 22, 16, 158, "#1F272C");
+      for (const mx of [74, 132, 188, 246]) {
+        rect(g, mx, 22, 2, 86, "#1C2328");
+        rect(g, mx, 22, 1, 86, "#424F57");
+      }
+      rect(g, 16, 106, 288, 3, "#262F35");
+
+      // Carpeted floor
+      ditherGradV2(g, 16, 109, 288, 71, ["#242C31", "#1D2429", "#151B1F"]);
+
+      // Empty dark leather swivel chairs around table
+      const chairXs = [72, 106, 202, 236];
+      for (const cx of chairXs) {
+        rect(g, cx, 102, 14, 16, "#1B1817");
+        rect(g, cx + 1, 102, 12, 2, "#3A322E");
+        rect(g, cx + 6, 118, 2, 18, "#7B8991");
+      }
+
+      // Long mid-century teak conference table in perspective
+      for (let y = 114; y < 142; y++) {
+        const t = (y - 114) / 28;
+        const lx = Math.round(84 - t * 56);
+        const rx = Math.round(236 + t * 56);
+        rect(g, lx, y, rx - lx, 1, y === 114 ? "#9A6C44" : y < 126 ? "#754E30" : "#5D3D24");
+      }
+      rect(g, 28, 142, 264, 4, "#3B2617");
+      // Chrome table legs
+      rect(g, 52, 146, 3, 28, "#8A98A0");
+      rect(g, 265, 146, 3, 28, "#8A98A0");
+      rect(g, 96, 146, 2, 20, "#66747C");
+      rect(g, 222, 146, 2, 20, "#66747C");
+      // Single closed folder on table
+      rect(g, 142, 124, 24, 7, "#C8C2B4");
+      rect(g, 142, 124, 24, 1, "#E5E0D5");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. loc_archive — Municipal Records Annex
+    // -------------------------------------------------------------------------
+    function build_loc_archive() {
+      const { off, g } = makeOffscreen();
+      rect(g, 0, 0, W, H, "#161C20");
+
+      // High narrow clerestory windows at back wall
+      rect(g, 112, 16, 96, 18, "#5A6B74");
+      rect(g, 144, 16, 2, 18, "#1A2126");
+      rect(g, 176, 16, 2, 18, "#1A2126");
+      ditherCone2(g, 114, 34, 92, 92, 134, 136, "#6E808A", 1);
+
+      // Floor-to-ceiling steel shelving packed with colour-coded ledgers (left & right)
+      const binderCols = ["#46565E", "#8A6D3B", "#4B6967", "#3A464E", "#7A4533", "#5B7A78"];
+      function drawShelfBank(x, w, seedBase) {
+        rect(g, x, 10, w, 132, "#1E262B");
+        for (let sy = 22; sy < 140; sy += 18) {
+          rect(g, x, sy, w, 2, "#46545C");
+          // Bound ledgers
+          for (let bx = x + 3; bx < x + w - 4; bx += 5) {
+            const h = 11 + ((bx * 13 + sy * 7 + seedBase) % 4);
+            const col = binderCols[(bx + sy + seedBase) % binderCols.length];
+            rect(g, bx, sy - h, 4, h, col);
+            rect(g, bx, sy - h + 2, 4, 1, "#C79B52"); // tiny spine label
+          }
+        }
+        rect(g, x, 10, 2, 132, "#54626A");
+        rect(g, x + w - 2, 10, 2, 132, "#54626A");
+      }
+      drawShelfBank(6, 86, 3);
+      drawShelfBank(228, 86, 11);
+
+      // Rolling library ladder on right shelf
+      linePx(g, 224, 18, 212, 144, "#7A5536");
+      linePx(g, 232, 18, 220, 144, "#7A5536");
+      for (let ly = 28; ly < 140; ly += 12) {
+        const shift = Math.round(((ly - 18) / 126) * 12);
+        rect(g, 224 - shift, ly, 8, 1, "#9A6E48");
+      }
+
+      // Aisle floor
+      ditherGradV2(g, 92, 116, 136, 64, ["#262F35", "#1E252A", "#151B1F"]);
+
+      // Foreground oak reading table with open ledger & green-shaded banker's lamp
+      rect(g, 82, 136, 156, 44, "#4A3322");
+      rect(g, 82, 136, 156, 3, "#6E4D34");
+      // Open ledger
+      rect(g, 114, 144, 46, 20, "#D8D2C5");
+      rect(g, 136, 144, 2, 20, "#8A8275");
+      for (let ly = 148; ly < 162; ly += 3) {
+        rect(g, 118, ly, 14, 1, "#6E767A");
+        rect(g, 142, ly, 14, 1, "#6E767A");
+      }
+      // Green-shaded banker's lamp
+      rect(g, 188, 146, 12, 3, "#B88E46");
+      rect(g, 193, 134, 2, 12, "#9A7436");
+      rect(g, 184, 128, 20, 7, "#3B7062");
+      rect(g, 185, 128, 18, 2, "#5B9686");
+      rect(g, 186, 135, 16, 1, "#F0E0A8");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. loc_clinic — Port Health Dispensary
+    // -------------------------------------------------------------------------
+    function build_loc_clinic() {
+      const { off, g } = makeOffscreen();
+      // One-point perspective corridor
+      rect(g, 0, 0, W, H, "#1A2226");
+      // Ceiling
+      rect(g, 48, 0, 224, 46, "#2C363B");
+      // Pale sea-green ceramic tile walls (#5B7A78)
+      for (let y = 24; y < 138; y++) {
+        const t = (y - 24) / 114;
+        const inset = Math.round(92 - t * 62);
+        rect(g, 0, y, inset, 1, y > 76 ? "#4B6866" : "#7D8B8E");
+        rect(g, W - inset, y, inset, 1, y > 76 ? "#45605E" : "#738184");
+      }
+      // Tile grout lines on lower half
+      for (let gy = 80; gy < 138; gy += 8) {
+        rect(g, 0, gy, 88, 1, "#394F4E");
+        rect(g, 232, gy, 88, 1, "#354A49");
+      }
+      // Back corridor wall & frosted glass door
+      rect(g, 92, 46, 136, 74, "#68767A");
+      rect(g, 138, 62, 44, 58, "#3B4A4E");
+      rect(g, 142, 66, 36, 26, "#8FA6A4"); // frosted glass pane
+      // Round wall clock above back door
+      ellipsePx(g, 160, 54, 5, 5, "#D8D3C7");
+      px(g, 160, 54, "#1C2327");
+      linePx(g, 160, 54, 160, 51, "#1C2327");
+      linePx(g, 160, 54, 163, 54, "#1C2327");
+
+      // Side frosted glass office doors
+      rect(g, 24, 56, 34, 78, "#354247");
+      rect(g, 28, 62, 26, 34, "#859E9C");
+      rect(g, 262, 56, 34, 78, "#354247");
+      rect(g, 266, 62, 26, 34, "#859E9C");
+
+      // Linoleum floor with perspective reflections
+      ditherGradV2(g, 0, 120, W, 60, ["#39454A", "#2E383D", "#232B30"]);
+      ditherRect2(g, 124, 124, 72, 46, "#5B7A78", 1);
+
+      // Ceiling fluorescent light tubes
+      rect(g, 136, 12, 48, 3, "#DCE6E4");
+      rect(g, 144, 28, 32, 2, "#C6D4D2");
+      rect(g, 150, 39, 20, 2, "#B0C0BE");
+
+      // Wooden waiting bench on right
+      rect(g, 214, 122, 64, 5, "#6E4F37");
+      rect(g, 214, 122, 64, 1, "#8F6B4D");
+      rect(g, 220, 127, 3, 18, "#262F35");
+      rect(g, 270, 127, 3, 18, "#262F35");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. loc_newsroom — The Municipal Ledger Office
+    // -------------------------------------------------------------------------
+    function build_loc_newsroom() {
+      const { off, g } = makeOffscreen();
+      // Interior walls
+      rect(g, 0, 0, W, H, "#232B30");
+      rect(g, 0, 118, W, 62, "#1A2024");
+
+      // Tall industrial-mullioned windows looking out onto harbour fog & dock crane
+      ditherGradV2(g, 136, 12, 168, 96, ["#4D5C64", "#65747C", "#819096", "#9DA9AC"]);
+      // Distant crane silhouette in fog
+      linePx(g, 256, 108, 260, 54, "#3B474F");
+      linePx(g, 260, 54, 228, 66, "#54626A");
+      linePx(g, 260, 54, 282, 58, "#3B474F");
+      // Window mullions
+      rect(g, 136, 12, 168, 3, "#1D2429");
+      rect(g, 136, 58, 168, 2, "#1D2429");
+      rect(g, 136, 106, 168, 3, "#1D2429");
+      for (const mx of [136, 192, 248, 302]) {
+        rect(g, mx, 12, 3, 96, "#1D2429");
+      }
+
+      // Olive-slate filing cabinets (left wall)
+      for (let fx = 14; fx <= 86; fx += 36) {
+        rect(g, fx, 46, 32, 74, "#3B4847");
+        rect(g, fx, 46, 32, 1, "#5E6E6C");
+        for (let dy = 52; dy < 114; dy += 16) {
+          rect(g, fx + 3, dy, 26, 13, "#313D3C");
+          rect(g, fx + 12, dy + 4, 8, 2, "#9AA6A8"); // drawer pull
+        }
+      }
+
+      // Steel trade-paper desk (foreground)
+      rect(g, 48, 124, 208, 56, "#2D363C");
+      rect(g, 48, 124, 208, 3, "#54626A");
+      // Mid-century typewriter
+      rect(g, 118, 110, 42, 16, "#1F272C");
+      rect(g, 124, 104, 30, 6, "#364148"); // carriage
+      rect(g, 128, 96, 22, 10, "#E2DDD2"); // paper sheet
+      for (let kx = 123; kx < 155; kx += 4) {
+        px(g, kx, 120, "#9AA6A8");
+        px(g, kx + 1, 122, "#9AA6A8");
+      }
+      // Stacked galley proofs & paper trays
+      rect(g, 64, 116, 34, 8, "#D8D2C5");
+      rect(g, 66, 112, 30, 4, "#C5BFB2");
+      rect(g, 178, 118, 32, 6, "#D8D2C5");
+
+      // Brass desk lamp
+      rect(g, 218, 120, 10, 3, "#B5863C");
+      linePx(g, 223, 120, 226, 104, "#9A7234");
+      rect(g, 214, 100, 16, 5, "#C79B52");
+      rect(g, 216, 105, 12, 1, "#FFF0C2");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. loc_cafe — Bar Centrale
+    // -------------------------------------------------------------------------
+    function build_loc_cafe() {
+      const { off, g } = makeOffscreen();
+      // Rain-beaded plate-glass front looking out onto empty modernist piazza
+      ditherGradV2(g, 14, 14, 292, 92, ["#253038", "#35434C", "#4A5A63", "#64747C"]);
+      // Empty modernist piazza & pale streetlamps outside
+      rect(g, 14, 82, 292, 24, "#2B343A");
+      for (const lx of [76, 184, 268]) {
+        rect(g, lx, 52, 2, 34, "#1E262B");
+        rect(g, lx - 1, 50, 4, 2, "#E8BA61");
+        ditherRect2(g, lx - 6, 52, 14, 10, "#C79B52", 1);
+      }
+      // Static rain beads on plate glass
+      stippleRect(g, 16, 16, 288, 86, "#8FA1AC", 2, 91);
+
+      // Interior walls & window frame
+      rect(g, 0, 0, W, 14, "#1A2024");
+      rect(g, 0, 14, 14, 166, "#1E252A");
+      rect(g, 306, 14, 14, 166, "#1E252A");
+      rect(g, 14, 104, 292, 3, "#1C2328");
+      rect(g, 158, 14, 3, 90, "#1C2328");
+
+      // Geometric terrazzo floor
+      ditherGradV2(g, 14, 107, 292, 73, ["#313A40", "#272F35", "#1D2429"]);
+      stippleRect(g, 14, 108, 292, 72, "#4B565E", 7, 103);
+
+      // Curved mid-century espresso counter (left-to-center)
+      rect(g, 14, 112, 178, 42, "#3E2B20");
+      rect(g, 14, 112, 178, 4, "#8A98A0"); // marble/chrome top
+      rect(g, 14, 116, 178, 2, "#C79B52"); // brass trim strip
+      // Chrome espresso machine with pressure gauges
+      rect(g, 52, 88, 42, 24, "#8A98A0");
+      rect(g, 54, 90, 38, 20, "#68767E");
+      rect(g, 56, 86, 34, 2, "#C5D1D8");
+      ellipsePx(g, 64, 96, 3, 3, "#E5E2DA");
+      ellipsePx(g, 82, 96, 3, 3, "#E5E2DA");
+      rect(g, 68, 104, 10, 8, "#222A30");
+      // Slender chrome stools
+      for (const sx of [44, 94, 144]) {
+        rect(g, sx, 134, 18, 4, "#8A3E2D");
+        rect(g, sx + 8, 138, 2, 24, "#9AA6AE");
+        rect(g, sx + 3, 162, 12, 2, "#7E8C94");
+      }
+      // Hanging warm pendant lamp
+      rect(g, 116, 14, 1, 28, "#141A1E");
+      rect(g, 108, 42, 17, 6, "#C79B52");
+      rect(g, 110, 48, 13, 1, "#FFF0C2");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. loc_tram_stop — Ring Road Transit Shelter
+    // -------------------------------------------------------------------------
+    function build_loc_tram_stop() {
+      const { off, g } = makeOffscreen();
+      // Deep night coastal sky
+      ditherGradV2(g, 0, 0, W, 102, ["#0F1418", "#161E24", "#1F2A32", "#2C3942"]);
+
+      // Distant industrial smokestacks on dark horizon
+      rect(g, 0, 96, W, 8, "#182026");
+      rect(g, 212, 74, 28, 22, "#1C242A");
+      rect(g, 248, 52, 4, 44, "#242D33");
+      rect(g, 268, 62, 3, 34, "#20282E");
+
+      // Wet black tarmac road
+      ditherGradV2(g, 0, 104, W, 76, ["#1B2226", "#151B1F", "#101518"]);
+      // Road lane markings
+      for (let rx = 18; rx < W; rx += 42) {
+        rect(g, rx, 148, 18, 2, "#4B565E");
+      }
+
+      // Cantilevered brutalist concrete transit shelter (left)
+      rect(g, 18, 62, 132, 8, "#46525A");
+      rect(g, 18, 62, 132, 1, "#72818A");
+      rect(g, 24, 70, 120, 56, "#252E34");
+      rect(g, 32, 76, 104, 34, "#1A2227"); // dark glass back
+      rect(g, 34, 108, 96, 4, "#5C4736");  // bench
+      rect(g, 18, 126, 142, 6, "#364148"); // raised curb
+
+      // Single tall modernist streetlamp (right-center)
+      rect(g, 216, 28, 3, 98, "#313C43");
+      rect(g, 216, 28, 1, 98, "#54626A");
+      linePx(g, 216, 28, 198, 24, "#46525A");
+      rect(g, 192, 23, 8, 3, "#58666E");
+      rect(g, 193, 26, 6, 2, "#F0C46B");
+
+      // Vertical sodium reflection streaks on wet black tarmac
+      for (let ry = 128; ry < 176; ry += 2) {
+        const w = 4 + (ry % 4);
+        rect(g, 194 - Math.floor(w / 2), ry, w, 1, ry < 150 ? "#B88E46" : "#6E542A");
+      }
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 13. loc_promenade — Concrete Promenade (Dusk)
+    // -------------------------------------------------------------------------
+    function build_loc_promenade() {
+      const { off, g } = makeOffscreen();
+      // Bayer-dithered twilight sky
+      ditherGradV2(g, 0, 0, W, 94, ["#171F28", "#232F3B", "#364552", "#52616B", "#7A7E80", "#9E8B78"]);
+
+      // Calm dusk sea on the right
+      ditherGradV2(g, 148, 94, 172, 86, ["#293842", "#202D36", "#18232A", "#121A20"]);
+
+      // Distant breakwater & lighthouse tip on horizon
+      rect(g, 218, 91, 86, 3, "#1D262C");
+      rect(g, 224, 80, 4, 11, "#3B474F");
+      rect(g, 225, 78, 2, 2, "#C5D1D8");
+
+      // Deep one-point perspective wet stone promenade (left & center)
+      for (let y = 94; y < H; y++) {
+        const t = (y - 94) / (H - 94);
+        const edgeX = Math.round(156 + t * 124);
+        rect(g, 0, y, edgeX, 1, y < 124 ? "#364148" : y < 152 ? "#2B343A" : "#21292E");
+        rect(g, edgeX - 3, y, 4, 1, "#58666E"); // concrete parapet
+      }
+      // Perspective paving joints
+      linePx(g, 134, 94, 48, 180, "#1C2328");
+      linePx(g, 148, 94, 162, 180, "#1C2328");
+
+      // Modernist seawall railing receding along the edge
+      linePx(g, 156, 86, 280, 148, "#6E7D85");
+      for (let i = 0; i < 6; i++) {
+        const t = i / 5;
+        const pxX = Math.round(156 + t * 116);
+        const pyY = Math.round(86 + t * 58);
+        rect(g, pxX, pyY, 2, Math.round(8 + t * 16), "#2D373E");
+      }
+
+      // Solitary curved lamp post on the left
+      rect(g, 54, 34, 3, 128, "#29333A");
+      rect(g, 54, 34, 1, 128, "#4E5C64");
+      linePx(g, 55, 34, 76, 28, "#46525A");
+      rect(g, 74, 27, 8, 3, "#58666E");
+      rect(g, 75, 30, 6, 2, "#F0C46B");
+      ditherCone2(g, 74, 32, 8, 42, 158, 76, "#C79B52", 1);
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. loc_apartment — Sixth-Floor Walk-Up
+    // -------------------------------------------------------------------------
+    function build_loc_apartment() {
+      const { off, g } = makeOffscreen();
+      rect(g, 0, 0, W, H, "#12171A");
+
+      // Tall night window with distant glowing port cranes across the bay
+      ditherGradV2(g, 124, 14, 164, 102, ["#11181E", "#18222A", "#22303A"]);
+      // Distant harbour skyline & cranes
+      rect(g, 124, 92, 164, 24, "#151E24");
+      linePx(g, 224, 92, 228, 56, "#2A363E");
+      linePx(g, 228, 56, 202, 64, "#36444D");
+      // Harbour lights
+      for (const lx of [142, 166, 194, 246, 268]) {
+        px(g, lx, 91, "#D8A44C");
+      }
+
+      // Horizontal Venetian blinds slats across window
+      for (let by = 16; by < 114; by += 5) {
+        rect(g, 124, by, 164, 2, "#1C2429");
+      }
+      rect(g, 122, 12, 168, 3, "#2A343A");
+      rect(g, 122, 114, 168, 4, "#364148");
+
+      // Diagonal slate-light stripes cast across dark interior wall & desk
+      for (let sy = 36; sy < 132; sy += 12) {
+        ditherRect2(g, 16, sy, 92, 5, "#2A3842", 1);
+      }
+
+      // Sparse mid-century writing desk & chair
+      rect(g, 22, 124, 148, 56, "#241D18");
+      rect(g, 22, 124, 148, 3, "#4A3B30");
+      // Tabletop valve radio
+      rect(g, 36, 106, 30, 18, "#3B2A1E");
+      rect(g, 38, 108, 26, 14, "#241A13");
+      rect(g, 40, 110, 14, 10, "#4F463B"); // speaker cloth
+      rect(g, 56, 111, 6, 4, "#C79B52");   // warm dial window
+      // Open notebook & pencil on desk
+      rect(g, 92, 119, 28, 5, "#D6D1C5");
+      // Simple wooden chair back (right foreground)
+      rect(g, 226, 118, 34, 62, "#1B2126");
+      rect(g, 226, 118, 34, 3, "#364148");
+      return off;
+    }
+
+    // -------------------------------------------------------------------------
+    // 15. loc_pressroom — Printworks Floor (Night)
+    // -------------------------------------------------------------------------
+    function build_loc_pressroom() {
+      const { off, g } = makeOffscreen();
+      rect(g, 0, 0, W, H, "#13181B");
+
+      // Raw concrete columns
+      rect(g, 10, 0, 18, 152, "#242C31");
+      rect(g, 10, 0, 2, 152, "#3E4A52");
+      rect(g, 292, 0, 18, 152, "#242C31");
+      rect(g, 292, 0, 2, 152, "#3E4A52");
+
+      // Heavy cast-iron offset printing press (center-back)
+      rect(g, 74, 52, 172, 92, "#1F272C");
+      rect(g, 74, 52, 172, 3, "#4A5860");
+      // Steel catwalk & railing
+      rect(g, 64, 78, 192, 3, "#54626A");
+      rect(g, 64, 66, 192, 1, "#6E7D85");
+      for (let rx = 70; rx < 252; rx += 22) {
+        rect(g, rx, 66, 2, 12, "#3B474F");
+      }
+      // Ink rollers & cylindrical drums
+      for (const rx of [98, 142, 186]) {
+        rect(g, rx, 92, 28, 14, "#364148");
+        rect(g, rx, 94, 28, 3, "#72818A");
+        rect(g, rx, 112, 28, 12, "#2B343A");
+      }
+      // Control panel on right side of press
+      rect(g, 224, 96, 16, 26, "#2D373E");
+      rect(g, 227, 100, 10, 6, "#161C20");
+
+      // Concrete pressroom floor
+      ditherGradV2(g, 0, 144, W, 36, ["#232B30", "#1A2024", "#12171A"]);
+
+      // Tall stacked cylindrical newsprint paper reels (foreground left & right)
+      function drawPaperReel(rx, ry, rw, rh) {
+        rect(g, rx, ry, rw, rh, "#C8C2B4");
+        rect(g, rx, ry, 4, rh, "#E2DDD2");
+        rect(g, rx + rw - 5, ry, 5, rh, "#8F8A7E");
+        rect(g, rx + 2, ry - 2, rw - 4, 2, "#E5E0D5");
+      }
+      drawPaperReel(28, 114, 34, 48);
+      drawPaperReel(258, 120, 32, 42);
+
+      // Single hanging enamel industrial lamp
+      rect(g, 159, 0, 2, 24, "#2B343A");
+      rect(g, 146, 24, 28, 7, "#314240");
+      rect(g, 148, 31, 24, 2, "#FFF0C2");
+      return off;
+    }
+
+    const SCENE_BUILDERS = {
+      loc_seawall: build_loc_seawall,
+      loc_intake: build_loc_intake,
+      loc_drydock: build_loc_drydock,
+      loc_substation: build_loc_substation,
+      loc_ferry_pier: build_loc_ferry_pier,
+      loc_lobby: build_loc_lobby,
+      loc_boardroom: build_loc_boardroom,
+      loc_archive: build_loc_archive,
+      loc_clinic: build_loc_clinic,
+      loc_newsroom: build_loc_newsroom,
+      loc_cafe: build_loc_cafe,
+      loc_tram_stop: build_loc_tram_stop,
+      loc_promenade: build_loc_promenade,
+      loc_apartment: build_loc_apartment,
+      loc_pressroom: build_loc_pressroom
+    };
+
+    function getStaticScene(sceneId) {
+      const id = normalizeSceneId(sceneId);
+      if (!staticSceneCache[id]) {
+        const builder = SCENE_BUILDERS[id] || build_loc_seawall;
+        staticSceneCache[id] = builder();
+      }
+      return staticSceneCache[id];
+    }
+
+    function drawScene(targetCtx, sceneId, t) {
+      const id = normalizeSceneId(sceneId);
+      targetCtx.drawImage(getStaticScene(id), 0, 0);
+
+      // Ultra-subtle film-still micro-animations (max 1–2 per scene)
+      switch (id) {
+        case "loc_seawall": {
+          if (t % 4700 < 1200) {
+            rect(targetCtx, 281, 26, 2, 2, "#E84C38");
+            ditherRect2(targetCtx, 280, 25, 4, 4, "#C94E35", 1);
+          }
+          const steamStep = Math.floor(t / 650) % 10;
+          ditherRect2(targetCtx, 239 - Math.floor(steamStep / 3), 55 - steamStep, 6, 3, "#C6CECE", 1);
+          const gPhase = Math.floor(t / 1800) % 2;
+          px(targetCtx, gPhase ? 148 : 112, gPhase ? 105 : 102, "#6E8490");
+          px(targetCtx, gPhase ? 236 : 198, gPhase ? 112 : 109, "#6E8490");
+          break;
+        }
+        case "loc_intake": {
+          const wPhase = Math.floor(t / 1600) % 2;
+          px(targetCtx, wPhase ? 44 : 52, 122, "#6B828E");
+          px(targetCtx, wPhase ? 194 : 186, 124, "#6B828E");
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.22 + 0.03 * Math.sin(t * 0.0015);
+          ditherRect2(targetCtx, 150, 52, 17, 14, "#E8BA61", 1);
+          targetCtx.restore();
+          break;
+        }
+        case "loc_drydock": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.2 + 0.025 * Math.sin(t * 0.0012);
+          ditherCone2(targetCtx, 33, 30, 6, 6, 148, 86, "#C79B52", 1);
+          ditherCone2(targetCtx, 282, 30, 6, 232, 148, 86, "#C79B52", 1);
+          targetCtx.restore();
+          break;
+        }
+        case "loc_substation": {
+          if (t % 4200 < 1000) {
+            rect(targetCtx, 227, 26, 2, 2, "#E84C38");
+          }
+          if (t % 2600 < 1300) {
+            px(targetCtx, 272, 110, "#E8BA61");
+          }
+          break;
+        }
+        case "loc_ferry_pier": {
+          if (t % 4000 < 900) {
+            px(targetCtx, 68, 92, "#C96A46");
+          }
+          const fPhase = Math.floor(t / 1900) % 2;
+          px(targetCtx, fPhase ? 34 : 54, fPhase ? 118 : 110, "#5E7480");
+          break;
+        }
+        case "loc_lobby": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.24 + 0.015 * Math.sin(t * 0.0014);
+          ditherRect2(targetCtx, 44, 88, 36, 20, "#D69D42", 1);
+          ditherRect2(targetCtx, 50, 94, 24, 12, "#F0C36A", 2);
+          targetCtx.restore();
+          const dropY = 22 + Math.floor(((t % 3600) / 3600) * 64);
+          px(targetCtx, 236, dropY, "#A8B6BC");
+          break;
+        }
+        case "loc_boardroom": {
+          if (t % 4600 < 1100) {
+            rect(targetCtx, 245, 46, 2, 2, "#E84C38");
+          }
+          break;
+        }
+        case "loc_archive": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.26 + 0.02 * Math.sin(t * 0.0014);
+          ditherCone2(targetCtx, 184, 136, 20, 152, 174, 78, "#C79B52", 1);
+          targetCtx.restore();
+          break;
+        }
+        case "loc_clinic": {
+          // Rare, ultra-subtle dip on farthest ceiling tube
+          if (t % 7400 > 7180) {
+            rect(targetCtx, 150, 39, 20, 2, "#7C8E8C");
+          }
+          break;
+        }
+        case "loc_newsroom": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.22 + 0.02 * Math.sin(t * 0.0013);
+          ditherCone2(targetCtx, 214, 106, 16, 174, 148, 86, "#C79B52", 1);
+          targetCtx.restore();
+          if (t % 4500 < 1000) {
+            px(targetCtx, 260, 52, "#E84C38");
+          }
+          break;
+        }
+        case "loc_cafe": {
+          const dropY = 20 + Math.floor(((t % 3800) / 3800) * 74);
+          px(targetCtx, 212, dropY, "#A8B6BC");
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.18 + 0.02 * Math.sin(t * 0.0013);
+          ditherCone2(targetCtx, 108, 49, 17, 74, 114, 86, "#C79B52", 1);
+          targetCtx.restore();
+          break;
+        }
+        case "loc_tram_stop": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.22 + 0.02 * Math.sin(t * 0.0012);
+          ditherCone2(targetCtx, 192, 28, 8, 150, 126, 92, "#C79B52", 1);
+          targetCtx.restore();
+          if (t % 4400 < 1000) {
+            px(targetCtx, 249, 50, "#E84C38");
+          }
+          break;
+        }
+        case "loc_promenade": {
+          if (t % 4200 < 950) {
+            rect(targetCtx, 225, 77, 2, 2, "#F0C46B");
+          }
+          const pPhase = Math.floor(t / 1900) % 2;
+          px(targetCtx, pPhase ? 244 : 206, pPhase ? 112 : 104, "#6B808C");
+          break;
+        }
+        case "loc_apartment": {
+          if (t % 4500 < 1000) {
+            px(targetCtx, 228, 54, "#E84C38");
+          }
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.28 + 0.03 * Math.sin(t * 0.0016);
+          ditherRect2(targetCtx, 54, 109, 10, 8, "#E8BA61", 1);
+          targetCtx.restore();
+          break;
+        }
+        case "loc_pressroom": {
+          targetCtx.save();
+          targetCtx.globalAlpha = 0.24 + 0.02 * Math.sin(t * 0.0013);
+          ditherCone2(targetCtx, 146, 33, 28, 76, 158, 168, "#C79B52", 1);
+          targetCtx.restore();
+          px(targetCtx, 234, 108, "#5B9E78");
+          break;
+        }
+      }
+    }
+
+    function loadExternalImage(src) {
+      if (!src) return null;
+      if (imageCache[src]) return imageCache[src];
+      const img = new Image();
+      img.src = src;
+      imageCache[src] = { img, loaded: false, failed: false };
+      img.onload = () => { imageCache[src].loaded = true; };
+      img.onerror = () => { imageCache[src].failed = true; };
+      return imageCache[src];
+    }
+
+    function renderFrame(timestamp) {
+      ctx.clearRect(0, 0, W, H);
+
+      const ext = loadExternalImage(currentImageSrc);
+      if (ext && ext.loaded && !ext.failed) {
+        ctx.drawImage(ext.img, 0, 0, W, H);
+      } else {
+        drawScene(ctx, currentSceneId, timestamp);
+      }
+
+      if (galleryOpen) {
+        galleryCtx.clearRect(0, 0, W, H);
+        drawScene(galleryCtx, LOCATIONS[galleryIndex].id, timestamp);
+      }
+
+      animFrameId = requestAnimationFrame(renderFrame);
+    }
+
+    /* ==========================================================================
+       5. UI RENDERING & BRANCH-AND-BOTTLENECK GAMEPLAY LOOP
+       ========================================================================== */
+    const elDayCounter = document.getElementById("day-counter");
+    const elStatProof = document.getElementById("stat-proof");
+    const elStatAttention = document.getElementById("stat-attention");
+    const elDossierDot = document.getElementById("dossier-dot");
+    const elSceneLocation = document.getElementById("scene-location");
+    const elSceneTag = document.getElementById("scene-tag");
+    const elBeatHeader = document.getElementById("beat-header");
+    const elDayTitle = document.getElementById("day-title");
+    const elBeatDots = document.getElementById("beat-dots");
+    const elNarrativeBody = document.getElementById("narrative-body");
+    const elInlineNotice = document.getElementById("inline-notice");
+    const elThumbZone = document.getElementById("thumb-zone");
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getCurrentDay() {
+      return storyData.days[gameState.dayIndex] || storyData.days[0];
+    }
+
+    // Returns null (instead of silently restarting the day) when the saved beat id
+    // doesn't exist, so a broken story link shows up as a broken link.
+    function getCurrentBeat(day) {
+      return day.beats.find((b) => b.id === gameState.beatId) || null;
+    }
+
+    // Shown when a story link points nowhere: keeps the player moving without
+    // revealing any story text.
+    function renderBrokenLink(day) {
+      const dayIdx = gameState.dayIndex;
+      console.warn(`Breakwater: beat "${gameState.beatId}" not found in Day ${dayIdx + 1}.`);
+      elBeatHeader.style.display = "none";
+      elNarrativeBody.innerHTML = `
+        <div class="lock-card">
+          <div class="lock-status"><span class="lock-status-dot"></span><span>Story file problem</span></div>
+          <h2 class="lock-heading">This part of the story is missing</h2>
+          <p class="lock-note">A link in story.json points to a beat that doesn't exist. Load a fixed story.json from the Menu to check it.</p>
+        </div>
+      `;
+      elThumbZone.innerHTML = "";
+      const endBeat = day.beats.find((b) => b.isEndOfDay && !(Array.isArray(b.choices) && b.choices.length));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-primary";
+      btn.textContent = endBeat ? "Skip to the end of the day" : "Restart the day";
+      btn.addEventListener("click", () => {
+        gameState.beatId = (endBeat || day.beats[0]).id;
+        saveState();
+        renderGame(true);
+      });
+      elThumbZone.appendChild(btn);
+    }
+
+    function applyBeatAdditions(beat) {
+      const notices = [];
+      if (beat.setFlags && typeof beat.setFlags === "object") {
+        Object.assign(gameState.flags, beat.setFlags);
+      }
+      if (beat.addClue && !gameState.clues.some((c) => c.id === beat.addClue.id)) {
+        gameState.clues.unshift(beat.addClue);
+        gameState.hasUnreadDossier = true;
+        notices.push(`<strong>Dossier updated:</strong> ${beat.addClue.title}`);
+      }
+      if (beat.addPerson && !gameState.people.some((p) => p.id === beat.addPerson.id)) {
+        gameState.people.unshift(beat.addPerson);
+        gameState.hasUnreadDossier = true;
+        notices.push(`<strong>Contact logged:</strong> ${beat.addPerson.name}`);
+      }
+      return notices;
+    }
+
+    function isChoiceVisible(choice) {
+      if (choice.requiresFlag && !gameState.flags[choice.requiresFlag]) return false;
+      if (choice.requiresNotFlag && gameState.flags[choice.requiresNotFlag]) return false;
+      if (choice.requiresEvidence && !gameState.clues.some((c) => c.id === choice.requiresEvidence)) return false;
+      if (typeof choice.minProof === "number" && gameState.proof < choice.minProof) return false;
+      if (typeof choice.maxAttention === "number" && gameState.attention > choice.maxAttention) return false;
+      return true;
+    }
+
+    function evaluateEnding(day) {
+      if (!Array.isArray(storyData.endings)) return null;
+      return storyData.endings.find((end) => {
+        if (typeof end.minProof === "number" && gameState.proof < end.minProof) return false;
+        if (typeof end.maxAttention === "number" && gameState.attention > end.maxAttention) return false;
+        if (end.requiresFlag && !gameState.flags[end.requiresFlag]) return false;
+        return true;
+      }) || storyData.endings[storyData.endings.length - 1] || null;
+    }
+
+    function updateTopBar() {
+      const day = getCurrentDay();
+      const totalDays = (storyData.meta && storyData.meta.totalSeasonDays) || storyData.days.length;
+      elDayCounter.textContent = `Day ${pad2(day.dayNumber)} / ${pad2(totalDays)}`;
+      elStatProof.textContent = gameState.proof;
+      elStatAttention.textContent = gameState.attention;
+      elDossierDot.classList.toggle("visible", Boolean(gameState.hasUnreadDossier));
+    }
+
+    function renderBeatDots(day, currentBeat) {
+      // Count linear main beats (up to first decision or end) for clean progress dots
+      const mainCount = Math.min(4, day.beats.length);
+      const currentIdx = Math.min(mainCount - 1, day.beats.findIndex((b) => b.id === currentBeat.id));
+      elBeatDots.innerHTML = "";
+      for (let i = 0; i < mainCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "beat-dot";
+        if (i < currentIdx) dot.classList.add("passed");
+        if (i === currentIdx) dot.classList.add("active");
+        elBeatDots.appendChild(dot);
+      }
+    }
+
+    function showInlineNotice(htmlText) {
+      if (!htmlText) {
+        elInlineNotice.classList.remove("visible");
+        elInlineNotice.innerHTML = "";
+        return;
+      }
+      elInlineNotice.innerHTML = htmlText;
+      requestAnimationFrame(() => elInlineNotice.classList.add("visible"));
+    }
+
+    function renderDayLockScreen(day) {
+      elBeatHeader.style.display = "none";
+      const isLastAvailableDay = gameState.dayIndex >= storyData.days.length - 1;
+      const isPrototype = Boolean(storyData.meta && storyData.meta.isPrototype);
+      const ending = isLastAvailableDay && !isPrototype ? evaluateEnding(day) : null;
+
+      const heading = ending
+        ? ending.title
+        : isLastAvailableDay && isPrototype
+          ? "Prototype complete"
+          : `Dispatch filed — Day ${pad2(day.dayNumber)} complete`;
+
+      const noteText = ending
+        ? ending.summary
+        : (day.endNote || "You close your notebook for the evening.");
+
+      const scheduleText = isLastAvailableDay && isPrototype
+        ? "Shell verified. Open Menu to drop in your sealed 14-day story.json when ready."
+        : isLastAvailableDay
+          ? "Season complete. Thank you for playing Breakwater."
+          : "Next dispatch unlocks tomorrow morning.";
+
+      elNarrativeBody.innerHTML = `
+        <div class="lock-card">
+          <div class="lock-status">
+            <span class="lock-status-dot"></span>
+            <span>${isLastAvailableDay && isPrototype ? "Ready for sealed story" : "Filed to The Municipal Ledger"}</span>
+          </div>
+          <h2 class="lock-heading">${heading}</h2>
+          <p class="lock-note">${noteText}</p>
+          <p class="lock-schedule">${scheduleText}</p>
+        </div>
+      `;
+
+      elThumbZone.innerHTML = "";
+
+      if (!isLastAvailableDay) {
+        // Real players wait for tomorrow; the early unlock only exists in playtest mode
+        if (!isPlaytestMode()) return;
+        const unlockBtn = document.createElement("button");
+        unlockBtn.type = "button";
+        unlockBtn.className = "btn-subtle";
+        unlockBtn.textContent = `Playtest: unlock Day ${pad2(storyData.days[gameState.dayIndex + 1].dayNumber)} now`;
+        unlockBtn.addEventListener("click", () => {
+          gameState.dayIndex += 1;
+          gameState.beatId = storyData.days[gameState.dayIndex].beats[0].id;
+          gameState.dayLocked = false;
+          saveState();
+          renderGame(true);
+        });
+        elThumbZone.appendChild(unlockBtn);
+      } else {
+        const dossierBtn = document.createElement("button");
+        dossierBtn.type = "button";
+        dossierBtn.className = "btn-primary";
+        dossierBtn.textContent = "Review Dossier";
+        dossierBtn.addEventListener("click", openDossier);
+        elThumbZone.appendChild(dossierBtn);
+      }
+    }
+
+    function renderGame(animateTransition = false) {
+      const day = getCurrentDay();
+      const foundBeat = getCurrentBeat(day);
+      const beat = foundBeat || day.beats[0];
+
+      currentSceneId = beat.sceneId || "seawall";
+      currentImageSrc = beat.imageSrc || null;
+      elSceneLocation.textContent = beat.location || "Port Varenna";
+      elSceneTag.textContent = day.tag || (storyData.meta && storyData.meta.isPrototype ? "Prototype" : "Dispatch");
+
+      updateTopBar();
+
+      if (gameState.dayLocked) {
+        renderDayLockScreen(day);
+        return;
+      }
+
+      if (!foundBeat) {
+        renderBrokenLink(day);
+        return;
+      }
+
+      // Restore narrative container if returning from lock screen
+      if (!document.getElementById("narrative-text")) {
+        elNarrativeBody.innerHTML = `
+          <div class="narrative-text" id="narrative-text"></div>
+          <div class="inline-notice" id="inline-notice" aria-live="polite"></div>
+        `;
+      }
+
+      const textEl = document.getElementById("narrative-text");
+      const noticeEl = document.getElementById("inline-notice");
+
+      elBeatHeader.style.display = "flex";
+      elDayTitle.textContent = day.title || `Day ${pad2(day.dayNumber)}`;
+      renderBeatDots(day, beat);
+
+      const notices = applyBeatAdditions(beat);
+      updateTopBar();
+      saveState();
+
+      const updateContent = () => {
+        const paragraphs = Array.isArray(beat.text) ? beat.text : [beat.text];
+        textEl.innerHTML = paragraphs.map((p) => `<p>${p}</p>`).join("");
+        textEl.classList.remove("fading");
+
+        if (notices.length > 0) {
+          noticeEl.innerHTML = notices.join(" · ");
+          noticeEl.classList.add("visible");
+        } else {
+          noticeEl.classList.remove("visible");
+          noticeEl.innerHTML = "";
+        }
+      };
+
+      if (animateTransition) {
+        textEl.classList.add("fading");
+        setTimeout(updateContent, 160);
+      } else {
+        updateContent();
+      }
+
+      // Render Bottom Thumb Zone
+      elThumbZone.innerHTML = "";
+
+      if (Array.isArray(beat.choices) && beat.choices.length > 0) {
+        let visibleChoices = beat.choices.filter(isChoiceVisible);
+        if (visibleChoices.length === 0) {
+          // Every choice is gated off: never leave the player with no buttons.
+          // Fall back to the last choice (story convention: the default goes last).
+          console.warn(`Breakwater: every choice on beat "${beat.id}" is hidden; showing the last one.`);
+          visibleChoices = [beat.choices[beat.choices.length - 1]];
+        }
+        visibleChoices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-choice";
+          btn.innerHTML = `<span>${choice.label}</span><span class="choice-arrow" aria-hidden="true">→</span>`;
+          btn.addEventListener("click", () => handleChoice(choice));
+          elThumbZone.appendChild(btn);
+        });
+      } else if (beat.isEndOfDay) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-primary";
+        btn.textContent = "File dispatch";
+        btn.addEventListener("click", () => {
+          gameState.dayLocked = true;
+          gameState.lastCompletedDate = localDateStr();
+          saveState();
+          renderGame(false);
+        });
+        elThumbZone.appendChild(btn);
+      } else if (beat.nextBeat) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-primary";
+        btn.textContent = "Continue";
+        btn.addEventListener("click", () => {
+          gameState.beatId = beat.nextBeat;
+          saveState();
+          renderGame(true);
+        });
+        elThumbZone.appendChild(btn);
+      }
+    }
+
+    function handleChoice(choice) {
+      if (typeof choice.proofDelta === "number") {
+        gameState.proof = Math.max(0, Math.min(100, gameState.proof + choice.proofDelta));
+      }
+      if (typeof choice.attentionDelta === "number") {
+        gameState.attention = Math.max(0, Math.min(100, gameState.attention + choice.attentionDelta));
+      }
+      if (choice.setFlags && typeof choice.setFlags === "object") {
+        Object.assign(gameState.flags, choice.setFlags);
+      }
+      if (choice.addClue && !gameState.clues.some((c) => c.id === choice.addClue.id)) {
+        gameState.clues.unshift(choice.addClue);
+        gameState.hasUnreadDossier = true;
+      }
+      if (choice.addPerson && !gameState.people.some((p) => p.id === choice.addPerson.id)) {
+        gameState.people.unshift(choice.addPerson);
+        gameState.hasUnreadDossier = true;
+      }
+
+      gameState.beatId = choice.nextBeat;
+      saveState();
+      renderGame(true);
+    }
+
+    /* ==========================================================================
+       6. DOSSIER DRAWER, MENU SHEET & LOCATION GALLERY
+       ========================================================================== */
+    const backdrop = document.getElementById("drawer-backdrop");
+    const dossierSheet = document.getElementById("dossier-sheet");
+    const settingsSheet = document.getElementById("settings-sheet");
+    const gallerySheet = document.getElementById("gallery-sheet");
+    const dossierList = document.getElementById("dossier-list");
+    const tabEvidence = document.getElementById("tab-evidence");
+    const tabPeople = document.getElementById("tab-people");
+
+    function renderDossierContent() {
+      document.getElementById("meter-proof-val").textContent = `${gameState.proof} / 100`;
+      document.getElementById("meter-proof-bar").style.width = `${gameState.proof}%`;
+      document.getElementById("meter-attention-val").textContent = `${gameState.attention} / 100`;
+      document.getElementById("meter-attention-bar").style.width = `${gameState.attention}%`;
+
+      tabEvidence.classList.toggle("active", activeDossierTab === "evidence");
+      tabEvidence.setAttribute("aria-selected", activeDossierTab === "evidence");
+      tabPeople.classList.toggle("active", activeDossierTab === "people");
+      tabPeople.setAttribute("aria-selected", activeDossierTab === "people");
+
+      dossierList.innerHTML = "";
+
+      if (activeDossierTab === "evidence") {
+        if (gameState.clues.length === 0) {
+          dossierList.innerHTML = `<div class="empty-state">No evidence logged yet.</div>`;
+          return;
+        }
+        gameState.clues.forEach((clue) => {
+          const item = document.createElement("div");
+          item.className = "dossier-item";
+          item.innerHTML = `
+            <div class="dossier-item-head">
+              <span class="dossier-item-title">${clue.title}</span>
+              <span class="dossier-item-meta">Day ${pad2(clue.day || 1)}</span>
+            </div>
+            <p class="dossier-item-desc">${clue.description}</p>
+          `;
+          dossierList.appendChild(item);
+        });
+      } else {
+        if (gameState.people.length === 0) {
+          dossierList.innerHTML = `<div class="empty-state">No contacts noted yet.</div>`;
+          return;
+        }
+        gameState.people.forEach((person) => {
+          const item = document.createElement("div");
+          item.className = "dossier-item";
+          item.innerHTML = `
+            <div class="dossier-item-head">
+              <span class="dossier-item-title">${person.name}</span>
+              <span class="dossier-item-meta">Day ${pad2(person.day || 1)}</span>
+            </div>
+            <p class="dossier-item-desc"><strong>${person.role || ""}</strong>${person.role ? " — " : ""}${person.description}</p>
+          `;
+          dossierList.appendChild(item);
+        });
+      }
+    }
+
+    function openDossier() {
+      closeAllSheets();
+      gameState.hasUnreadDossier = false;
+      saveState();
+      updateTopBar();
+      renderDossierContent();
+      showSheet(dossierSheet);
+    }
+
+    function openSettings() {
+      closeAllSheets();
+      document.getElementById("reset-confirm-row").classList.remove("visible");
+      syncPlaytestToggle();
+      showSheet(settingsSheet);
+    }
+
+    function renderGalleryUI() {
+      const loc = LOCATIONS[galleryIndex];
+      document.getElementById("gallery-scene-title").textContent = loc.name;
+      document.getElementById("gallery-scene-district").textContent = loc.district;
+      document.getElementById("gallery-counter").textContent = `${pad2(galleryIndex + 1)} / ${pad2(LOCATIONS.length)}`;
+
+      const container = document.getElementById("gallery-list-container");
+      container.innerHTML = "";
+
+      const districts = ["Harbour & Industrial Zone", "VCPW & Civic Interiors", "City & Night"];
+      districts.forEach((district) => {
+        const group = document.createElement("div");
+        group.className = "gallery-district-group";
+        group.innerHTML = `<div class="gallery-district-heading">${district}</div>`;
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
+
+        LOCATIONS.forEach((item, idx) => {
+          if (item.district !== district) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-item-btn" + (idx === galleryIndex ? " active" : "");
+          btn.innerHTML = `<span class="gallery-item-name">${item.name}</span><span class="gallery-item-id">${item.id}</span>`;
+          btn.addEventListener("click", () => {
+            galleryIndex = idx;
+            renderGalleryUI();
+          });
+          grid.appendChild(btn);
+        });
+
+        group.appendChild(grid);
+        container.appendChild(group);
+      });
+    }
+
+    function openGallery() {
+      closeAllSheets();
+      galleryOpen = true;
+      renderGalleryUI();
+      showSheet(gallerySheet);
+    }
+
+    // Where focus goes back to when a sheet closes (the button that opened it)
+    let sheetReturnFocus = null;
+
+    // Shared by every open*() function: makes the sheet usable and moves focus into it
+    function showSheet(sheet) {
+      // Callers run closeAllSheets() first, which hands focus back to the original
+      // opener, so the active element here is the button to return to later.
+      const active = document.activeElement;
+      sheetReturnFocus = active && active !== document.body && !active.closest(".bottom-sheet") ? active : null;
+      backdrop.classList.add("open");
+      sheet.classList.add("open");
+      sheet.removeAttribute("inert");
+      sheet.setAttribute("aria-hidden", "false");
+      const closeBtn = sheet.querySelector(".btn-close");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeAllSheets() {
+      const wasOpen = Boolean(document.querySelector(".bottom-sheet.open"));
+      galleryOpen = false;
+      backdrop.classList.remove("open");
+      [dossierSheet, settingsSheet, gallerySheet].forEach((sheet) => {
+        sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+        // inert: nothing inside a closed sheet can be focused, tabbed to or read out
+        sheet.setAttribute("inert", "");
+      });
+      if (wasOpen && sheetReturnFocus && document.contains(sheetReturnFocus)) {
+        sheetReturnFocus.focus({ preventScroll: true });
+      }
+      sheetReturnFocus = null;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.querySelector(".bottom-sheet.open")) closeAllSheets();
+    });
+
+    document.getElementById("btn-dossier").addEventListener("click", openDossier);
+    document.getElementById("btn-settings").addEventListener("click", openSettings);
+    document.getElementById("btn-open-gallery").addEventListener("click", openGallery);
+    document.getElementById("btn-close-dossier").addEventListener("click", closeAllSheets);
+    document.getElementById("btn-close-settings").addEventListener("click", closeAllSheets);
+    document.getElementById("btn-close-gallery").addEventListener("click", closeAllSheets);
+    backdrop.addEventListener("click", closeAllSheets);
+
+    document.getElementById("btn-gallery-prev").addEventListener("click", () => {
+      galleryIndex = (galleryIndex - 1 + LOCATIONS.length) % LOCATIONS.length;
+      renderGalleryUI();
+    });
+
+    document.getElementById("btn-gallery-next").addEventListener("click", () => {
+      galleryIndex = (galleryIndex + 1) % LOCATIONS.length;
+      renderGalleryUI();
+    });
+
+    tabEvidence.addEventListener("click", () => {
+      activeDossierTab = "evidence";
+      renderDossierContent();
+    });
+
+    tabPeople.addEventListener("click", () => {
+      activeDossierTab = "people";
+      renderDossierContent();
+    });
+
+    /* ==========================================================================
+       7. SPOILER-SAFE STORY.JSON LOADER & RESET FLOW
+       ========================================================================== */
+    const fileInput = document.getElementById("story-file-input");
+    const loadFeedback = document.getElementById("story-load-feedback");
+    const checkReportEl = document.getElementById("story-check-report");
+
+    /*
+      Spoiler-safe structural check for a sealed story.json.
+      Every problem is described twice:
+        - `shown`: what the Showrunner sees. Positions ("Day 3, beat 2") and problem
+          types only. Never story text, beat ids, flag names or clue names.
+        - `tech`: the same problem with the real ids, copied to the clipboard (never
+          displayed) so it can be pasted to whoever writes the story.
+      Errors stop the story loading; warnings load it and list what to look at.
+    */
+    function checkStory(data) {
+      const errors = [];
+      const warnings = [];
+      const err = (shown, tech) => errors.push({ shown, tech });
+      const warn = (shown, tech) => warnings.push({ shown, tech });
+
+      if (!data || typeof data !== "object" || !Array.isArray(data.days) || data.days.length === 0) {
+        err("The file has no list of days.", "Top-level `days` must be a non-empty array.");
+        return { errors, warnings };
+      }
+
+      const isPrototype = Boolean(data.meta && data.meta.isPrototype);
+      const sceneIds = new Set(LOCATIONS.map((l) => l.id));
+
+      // Every flag and clue the story can ever set, so conditions can be checked against them
+      const flagsSet = new Set();
+      const cluesAdded = new Set();
+      data.days.forEach((day) => (Array.isArray(day.beats) ? day.beats : []).forEach((beat) => {
+        [beat, ...(Array.isArray(beat.choices) ? beat.choices : [])].forEach((node) => {
+          if (node && node.setFlags && typeof node.setFlags === "object") {
+            Object.keys(node.setFlags).forEach((f) => { if (node.setFlags[f]) flagsSet.add(f); });
+          }
+          if (node && node.addClue && node.addClue.id) cluesAdded.add(node.addClue.id);
+        });
+      }));
+
+      const checkConditions = (cond, where, techWhere) => {
+        if (cond.requiresFlag && !flagsSet.has(cond.requiresFlag)) {
+          warn(`${where} needs a flag the story never sets, so it can never appear.`,
+            `${techWhere}: requiresFlag "${cond.requiresFlag}" is never set to true anywhere.`);
+        }
+        if (cond.requiresEvidence && !cluesAdded.has(cond.requiresEvidence)) {
+          warn(`${where} needs a clue the story never hands out, so it can never appear.`,
+            `${techWhere}: requiresEvidence "${cond.requiresEvidence}" is never added by any addClue.`);
+        }
+      };
+
+      if (data.meta && typeof data.meta.totalSeasonDays === "number" && data.meta.totalSeasonDays !== data.days.length) {
+        warn(`The season says it has ${data.meta.totalSeasonDays} days but the file contains ${data.days.length}.`,
+          `meta.totalSeasonDays (${data.meta.totalSeasonDays}) does not match days.length (${data.days.length}).`);
+      }
+
+      data.days.forEach((day, di) => {
+        const dayLabel = `Day ${di + 1}`;
+        if (!day || !Array.isArray(day.beats) || day.beats.length === 0) {
+          err(`${dayLabel} has no beats.`, `days[${di}].beats is missing or empty.`);
+          return;
+        }
+
+        const byId = new Map();
+        day.beats.forEach((beat, bi) => {
+          const pos = `${dayLabel}, beat ${bi + 1}`;
+          if (!beat || !beat.id) {
+            err(`${pos} has no id.`, `days[${di}].beats[${bi}] has no id.`);
+            return;
+          }
+          if (byId.has(beat.id)) {
+            err(`${pos} reuses an id from earlier in the same day.`, `Day ${di + 1}: duplicate beat id "${beat.id}".`);
+            return;
+          }
+          byId.set(beat.id, bi);
+        });
+
+        const linkTargets = (beat) => {
+          if (Array.isArray(beat.choices) && beat.choices.length > 0) return beat.choices.map((c) => c.nextBeat);
+          if (beat.isEndOfDay) return [];
+          return beat.nextBeat ? [beat.nextBeat] : [];
+        };
+
+        day.beats.forEach((beat, bi) => {
+          if (!beat || !beat.id) return;
+          const pos = `${dayLabel}, beat ${bi + 1}`;
+          const techPos = `Day ${di + 1} beat "${beat.id}"`;
+          const hasChoices = Array.isArray(beat.choices) && beat.choices.length > 0;
+
+          // Scene
+          if (beat.sceneId && !sceneIds.has(beat.sceneId) && beat.sceneId !== "seawall" && beat.sceneId !== "lobby") {
+            err(`${pos} uses a scene that doesn't exist.`, `${techPos}: sceneId "${beat.sceneId}" is not one of the 15 built-in locations.`);
+          } else if (!beat.sceneId && !beat.imageSrc) {
+            warn(`${pos} has no scene, so it will show the East Seawall.`, `${techPos}: no sceneId or imageSrc.`);
+          }
+
+          // A way forward
+          if (!hasChoices && !beat.isEndOfDay && !beat.nextBeat) {
+            err(`${pos} is a dead end: no Continue, no choices and not the end of the day.`,
+              `${techPos}: needs nextBeat, choices or isEndOfDay: true.`);
+          }
+
+          // Links
+          if (!hasChoices && !beat.isEndOfDay && beat.nextBeat && !byId.has(beat.nextBeat)) {
+            err(`${pos}: its Continue goes to a beat that doesn't exist in ${dayLabel}.`,
+              `${techPos}: nextBeat "${beat.nextBeat}" not found among Day ${di + 1} beats.`);
+          }
+          if (hasChoices) {
+            beat.choices.forEach((choice, ci) => {
+              const cpos = `${pos}, choice ${ci + 1}`;
+              const ctech = `${techPos} choice ${ci + 1}`;
+              if (!choice.label) err(`${cpos} has no button label.`, `${ctech}: missing label.`);
+              if (!choice.nextBeat) {
+                err(`${cpos} doesn't say where it goes.`, `${ctech}: missing nextBeat.`);
+              } else if (!byId.has(choice.nextBeat)) {
+                err(`${cpos} goes to a beat that doesn't exist in ${dayLabel}.`,
+                  `${ctech}: nextBeat "${choice.nextBeat}" not found among Day ${di + 1} beats.`);
+              }
+              checkConditions(choice, cpos, ctech);
+            });
+
+            const isGated = (c) => c.requiresFlag || c.requiresNotFlag || c.requiresEvidence ||
+              typeof c.minProof === "number" || typeof c.maxAttention === "number";
+            if (beat.choices.every(isGated)) {
+              warn(`${pos}: every choice has a condition. If none are met, the game falls back to showing the last choice.`,
+                `${techPos}: all choices are gated; add at least one unconditional choice.`);
+            }
+          }
+        });
+
+        // Can the day actually be finished from its first beat?
+        const reached = new Set();
+        const queue = [day.beats[0] && day.beats[0].id].filter(Boolean);
+        let canFinish = false;
+        while (queue.length) {
+          const id = queue.shift();
+          if (reached.has(id) || !byId.has(id)) continue;
+          reached.add(id);
+          const beat = day.beats[byId.get(id)];
+          if (beat.isEndOfDay && !(Array.isArray(beat.choices) && beat.choices.length)) canFinish = true;
+          linkTargets(beat).forEach((t) => t && queue.push(t));
+        }
+        if (!canFinish) {
+          err(`${dayLabel} can't be finished: no end-of-day beat can be reached from its first beat.`,
+            `Day ${di + 1}: no beat with isEndOfDay: true (and no choices) is reachable from "${day.beats[0].id}".`);
+        }
+        const unreachable = day.beats.filter((b) => b && b.id && !reached.has(b.id));
+        if (unreachable.length) {
+          warn(`${dayLabel} has ${unreachable.length} beat${unreachable.length === 1 ? "" : "s"} that no path leads to.`,
+            `Day ${di + 1}: unreachable beats: ${unreachable.map((b) => `"${b.id}"`).join(", ")}.`);
+        }
+      });
+
+      // Endings
+      if (!isPrototype) {
+        if (!Array.isArray(data.endings) || data.endings.length === 0) {
+          err("The story has no endings, so the last day will finish on a plain end-of-day card.",
+            "`endings` is missing or empty while meta.isPrototype is false.");
+        } else {
+          data.endings.forEach((end, ei) => {
+            const pos = `Ending ${ei + 1}`;
+            if (!end.title || !end.summary) err(`${pos} is missing its title or summary.`, `endings[${ei}] ("${end.id || "no id"}"): needs title and summary.`);
+            checkConditions(end, pos, `endings[${ei}] ("${end.id || "no id"}")`);
+          });
+        }
+      }
+
+      return { errors, warnings };
+    }
+
+    function renderCheckReport(result, loaded) {
+      checkReportEl.innerHTML = "";
+      const { errors, warnings } = result;
+      if (!errors.length && !warnings.length) return;
+
+      const addList = (items, title, cls) => {
+        if (!items.length) return;
+        const heading = document.createElement("div");
+        heading.className = cls;
+        heading.textContent = title;
+        const ul = document.createElement("ul");
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item.shown;
+          ul.appendChild(li);
+        });
+        checkReportEl.append(heading, ul);
+      };
+
+      addList(errors, `${errors.length} problem${errors.length === 1 ? "" : "s"} stopped this story loading:`, "is-error");
+      addList(warnings, `${warnings.length} thing${warnings.length === 1 ? "" : "s"} to check${loaded ? " (story loaded anyway)" : ""}:`, "");
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-subtle";
+      copyBtn.textContent = "Copy fix list for the story writer";
+      copyBtn.addEventListener("click", async () => {
+        const text = [
+          "Breakwater story.json check (contains story ids; paste it to the story writer without reading it):",
+          ...errors.map((e) => `ERROR: ${e.tech}`),
+          ...warnings.map((w) => `WARNING: ${w.tech}`)
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyBtn.textContent = "Copied. Paste it to the story writer.";
+      });
+      checkReportEl.appendChild(copyBtn);
+    }
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        let parsed;
+        try {
+          parsed = JSON.parse(e.target.result);
+        } catch (err) {
+          loadFeedback.textContent = "Could not read file. Make sure it is valid JSON.";
+          checkReportEl.innerHTML = "";
+          return;
+        }
+
+        const result = checkStory(parsed);
+        if (result.errors.length) {
+          loadFeedback.textContent = "Story not loaded. Your current story and progress are unchanged.";
+          renderCheckReport(result, false);
+          return;
+        }
+
+        storyData = parsed;
+        localStorage.setItem(STORAGE_KEY_STORY, JSON.stringify(storyData));
+        gameState = createInitialState();
+        saveState();
+        syncPlaytestToggle();
+        loadFeedback.textContent = `Sealed story loaded (${storyData.days.length} days). Starting at Day 01.`;
+        renderCheckReport(result, true);
+        renderGame(false);
+        // Keep the Menu open if there are warnings to read
+        if (!result.warnings.length) setTimeout(closeAllSheets, 900);
+      };
+      reader.readAsText(file);
+      fileInput.value = "";
+    });
+
+    /* Playtest mode: shows the early-unlock button on the end-of-day card. */
+    const playtestToggle = document.getElementById("playtest-toggle");
+
+    function isPlaytestMode() {
+      const saved = localStorage.getItem(STORAGE_KEY_PLAYTEST);
+      if (saved === null) return Boolean(storyData.meta && storyData.meta.isPrototype);
+      return saved === "1";
+    }
+
+    function syncPlaytestToggle() {
+      playtestToggle.checked = isPlaytestMode();
+    }
+
+    playtestToggle.addEventListener("change", () => {
+      localStorage.setItem(STORAGE_KEY_PLAYTEST, playtestToggle.checked ? "1" : "0");
+      renderGame(false);
+    });
+
+    const resetConfirmRow = document.getElementById("reset-confirm-row");
+    document.getElementById("btn-reset-request").addEventListener("click", () => {
+      resetConfirmRow.classList.add("visible");
+    });
+
+    document.getElementById("btn-reset-no").addEventListener("click", () => {
+      resetConfirmRow.classList.remove("visible");
+    });
+
+    document.getElementById("btn-reset-yes").addEventListener("click", () => {
+      gameState = createInitialState();
+      saveState();
+      resetConfirmRow.classList.remove("visible");
+      closeAllSheets();
+      renderGame(false);
+    });
+
+    /* ==========================================================================
+       7. INITIALIZATION
+       ========================================================================== */
+    window.onload = function () {
+      closeAllSheets();
+      syncPlaytestToggle();
+      renderGame(false);
+      animFrameId = requestAnimationFrame(renderFrame);
+    };
+
+    // Daily gate while the game stays open: re-check when the player comes back to
+    // the tab or app, and once a minute, so tomorrow's dispatch opens without a reload.
+    function recheckDailyUnlock() {
+      if (advanceDayIfNewDate(gameState)) {
+        saveState();
+        renderGame(true);
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") recheckDailyUnlock();
+    });
+    setInterval(recheckDailyUnlock, 60 * 1000);
+  </script>
+</body>
+</html>
