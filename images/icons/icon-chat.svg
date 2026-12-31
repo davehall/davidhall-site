@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="14px" viewBox="0 0 16 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 49.2 (51160) - http://www.bohemiancoding.com/sketch -->
+    <title>Icon/dh-icon-bubble</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="6.-Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Icons" transform="translate(-650.000000, -788.000000)">
+            <g id="Icon/dh-icon-bubble" transform="translate(650.000000, 787.000000)">
+                <rect id="Combined-Shape" stroke="#BBC0C4" stroke-width="2" x="1" y="2" width="14" height="10" rx="1"></rect>
+                <path d="M2,14.7891134 L2,11 L11,11 L2.28291292,14.9711174 C2.1823949,15.0169089 2.06378756,14.9725443 2.01799602,14.8720263 C2.00613674,14.8459937 2,14.81772 2,14.7891134 Z" id="Path-9" fill="#BBC0C4" fill-rule="evenodd"></path>
+            </g>
+        </g>
+    </g>
+</svg>

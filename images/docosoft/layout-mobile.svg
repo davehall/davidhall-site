@@ -1,0 +1,70 @@
+<svg width="639" height="559" viewBox="0 0 639 559" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_20_1025)">
+<rect y="35" width="259.444" height="508.674" rx="16.0628" fill="white"/>
+<rect y="36.2871" width="69" height="736" fill="#FFFDFD"/>
+<rect x="68" y="82.2871" width="933" height="691" fill="#F5F5F6"/>
+<rect x="68" y="82.2871" width="935" height="693" fill="white"/>
+<circle cx="233.58" cy="55.2699" r="9.36996" fill="#A2C8DA"/>
+<path d="M0.334397 70.9987H670.956" stroke="#A2C8DA" stroke-width="0.669283" stroke-linecap="square"/>
+<circle cx="199.781" cy="54.9357" r="7.02747" fill="#A2C8DA"/>
+<rect x="17.4014" y="134.246" width="220.863" height="374.798" rx="2.67713" fill="#A2C8DA"/>
+<path d="M169.329 48.5771V61.9628" stroke="#A2C8DA" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M176.021 55.27L162.636 55.27" stroke="#A2C8DA" stroke-width="2.67713" stroke-linecap="round"/>
+<circle cx="23.4249" cy="54.6002" r="8.0314" fill="#A2C8DA"/>
+<circle cx="31.1218" cy="502.016" r="19.0746" fill="#A2C8DA" stroke="white" stroke-width="1.33857"/>
+<path d="M21.4172 496.327H40.8264" stroke="white" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M21.4172 502.351H40.8264" stroke="white" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M21.4172 508.375H40.8264" stroke="white" stroke-width="2.67713" stroke-linecap="round"/>
+<rect x="15.3936" y="109.482" width="135.195" height="9.36996" rx="4.68498" fill="#495761"/>
+<rect x="15.3936" y="98.1035" width="46.8498" height="4.0157" rx="2.00785" fill="#A2C8DA"/>
+</g>
+<rect x="0.5" y="35.5" width="258.444" height="507.674" rx="15.5628" stroke="#CBC8D0"/>
+<g clip-path="url(#clip1_20_1025)">
+<rect x="369.974" y="34.4468" width="259.444" height="508.674" rx="16.0628" fill="white"/>
+<rect x="369.974" y="36.8032" width="69" height="736" fill="#FFFDFD"/>
+<rect x="437.974" y="82.8032" width="933" height="691" fill="#F5F5F6"/>
+<rect x="437.974" y="82.8032" width="935" height="693" fill="white"/>
+<circle cx="603.553" cy="55.4334" r="9.36996" fill="#A2C8DA"/>
+<path d="M370.308 71.1613H1040.93" stroke="#A2C8DA" stroke-width="0.669283" stroke-linecap="square"/>
+<rect x="387.375" y="134.408" width="220.863" height="374.798" rx="2.67713" fill="#A2C8DA"/>
+<circle cx="569.755" cy="55.0988" r="7.02747" fill="#A2C8DA"/>
+<g filter="url(#filter0_d_20_1025)">
+<rect x="364" y="35" width="155" height="518" fill="#FCFCFC"/>
+<path d="M487.72 51.3696L497.185 60.8347" stroke="#E7E7E7" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M497.185 51.3696L487.72 60.8347" stroke="#E7E7E7" stroke-width="2.67713" stroke-linecap="round"/>
+<circle cx="391.391" cy="54.7633" r="8.0314" fill="#A2C8DA"/>
+</g>
+<rect width="111.77" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 387.375 104.961)" fill="#BBC0C4"/>
+<rect width="111.77" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 387.375 123.7)" fill="#BBC0C4"/>
+<rect width="111.77" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 387.375 142.44)" fill="#BBC0C4"/>
+<rect width="111.77" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 387.375 238.816)" fill="#BBC0C4"/>
+<rect width="92.3611" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 406.784 157.165)" fill="#BBC0C4"/>
+<rect width="92.3611" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 406.784 171.888)" fill="#BBC0C4"/>
+<rect width="92.3611" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 406.784 186.613)" fill="#BBC0C4"/>
+<rect width="92.3611" height="4.0157" rx="2.00785" transform="matrix(1 0 0 -1 406.784 201.337)" fill="#BBC0C4"/>
+<path d="M539.302 48.7402V62.1259" stroke="#A2C8DA" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M545.995 55.4331L532.609 55.4331" stroke="#A2C8DA" stroke-width="2.67713" stroke-linecap="round"/>
+<circle cx="401.095" cy="502.179" r="19.0746" fill="#A2C8DA" stroke="white" stroke-width="1.33857"/>
+<path d="M396.793 497.876L406.258 507.342" stroke="white" stroke-width="2.67713" stroke-linecap="round"/>
+<path d="M406.258 497.876L396.793 507.342" stroke="white" stroke-width="2.67713" stroke-linecap="round"/>
+</g>
+<rect x="370.474" y="34.9468" width="258.444" height="507.674" rx="15.5628" stroke="#CBC8D0"/>
+<defs>
+<filter id="filter0_d_20_1025" x="355.969" y="28.3072" width="171.063" height="534.063" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.33857"/>
+<feGaussianBlur stdDeviation="4.0157"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_20_1025"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_20_1025" result="shape"/>
+</filter>
+<clipPath id="clip0_20_1025">
+<rect y="35" width="259.444" height="508.674" rx="16.0628" fill="white"/>
+</clipPath>
+<clipPath id="clip1_20_1025">
+<rect x="369.974" y="34.4468" width="259.444" height="508.674" rx="16.0628" fill="white"/>
+</clipPath>
+</defs>
+</svg>

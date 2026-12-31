@@ -1,0 +1,142 @@
+.single-post .site-content {
+  padding-top: 170px;
+}
+
+.single-post .content-830,
+.single-post .content-570 {
+  width: calc(100% - 3rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.single-post .content-830 {
+  max-width: 830px;
+}
+
+.single-post .content-570 {
+  max-width: 570px;
+}
+
+.single-post .entry-header {
+  text-align: center;
+}
+
+.single-post h1.entry-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  overflow-wrap: break-word;
+}
+
+.single-post .entry-info {
+  margin: 2rem 0;
+}
+
+.single-post .single-post-featured-image img,
+.single-post .entry-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.single-post .entry-content a {
+  text-decoration: underline;
+  text-decoration-color: #998fa0;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.single-post .wp-block-image figcaption {
+  margin-top: 0.75rem;
+}
+
+.single-post .tags-holder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 3rem 0;
+}
+
+.single-post .tags-holder span {
+  margin: 0 !important;
+}
+
+.single-post .comments-holder {
+  padding: 2rem 0 4rem;
+  background: #f7f8fb;
+}
+
+.single-post .comments-holder ol,
+.single-post .comments-holder ul {
+  list-style: none;
+  padding: 0;
+}
+
+.single-post .comments-list-holder > .comment {
+  border: 1px solid #e5e7fc;
+}
+
+.single-post .comments-list-holder .comment {
+  font-size: 1rem;
+}
+
+.single-post #comment-title {
+  scroll-margin-top: 85px;
+}
+
+.single-post .single-comment-holder {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.single-post .comment .vcard img {
+  display: block;
+  border-radius: 50%;
+}
+
+.single-post .comments-list-holder ul.comment-author-date-replay-holder {
+  margin: 0;
+}
+
+.single-post .comments-list-holder ul.comment-author-date-replay-holder li.comment-author {
+  margin: 0;
+  font-weight: 600;
+}
+
+.single-post .comment-date,
+.single-post .comment-text {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+.single-post .comment-date {
+  font-size: 0.75rem;
+}
+
+.single-post #content .comment-date {
+  margin-bottom: 0.5rem;
+}
+
+.single-post .children {
+  margin: 0 0 0 1.5rem;
+}
+
+.single-post .comment-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 780px) {
+  .single-post .site-content {
+    padding-top: 150px;
+  }
+
+  .single-post .nowrap {
+    white-space: normal;
+  }
+
+  .single-post .children {
+    margin-left: 0.75rem;
+  }
+}

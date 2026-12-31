@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <title>Design case study: Designing an eye-catching brand for HireHive | David Hall</title>
+    <meta name="description" content="Creating a memorable and striking brand identity and illustration system for the HireHive recruiting platform.">
+
+    
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,500;0,600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,300;1,7..72,400&family=Mulish:ital,wght@0,400;0,500;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="styles/child-style.css?v=1">
+
+    <style type="text/css">
+        .site-wrapper .sm-clean a.current, .site-wrapper .sm-clean a:hover { color:#ce3c08; }
+        .site-wrapper blockquote { border-color:#ce3c08; }
+        .site-wrapper .underline:after { background-color:#ce3c08; }
+        .fluid-width-video-wrapper{width:100%;position:relative;padding:0;}
+    </style>
+
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/jquery-migrate.min.js"></script>
+</head>
+
+<style>
+    /*
+    HireHive Brand Colors
+    Black: #14334E
+    Yellow: F4B901
+    */
+    .case h5,
+    .case .column a {
+        color: #F4B901 !important;
+    }
+    .case .green {
+        background: linear-gradient(150deg, rgba(22,208,243,1) 7%, rgba(61,169,182,1) 35%, rgba(49,206,150,1) 100%);
+    }
+    .case .dark {
+        background: #0f0f0f !important;
+    }
+</style>
+
+<body class="case">
+    <div class="site-wrapper">
+        <div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="./" title="Home">
+                <img src="images/dh-logo.svg" alt="David Hall logo" class="initials">
+                <img src="images/avatar.png" alt="David Hall" class="avatar">
+                <img src="images/dh-logo.svg" alt="David Hall" class="initials-bg">
+            </a>
+        </div>
+    
+        <nav class="nav">
+            <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav">
+          <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+</div>
+        
+        <div class="columns">
+            <img src="images/hirehive/hh-cover.jpg" class="cover" alt="HireHive Cover Image">
+          
+            <div class="intro">
+                <div class="wrap">
+                    <h1>HireHive</h1>
+                    <h3>Designing an eye-catching brand for HireHive </h3>
+                    <h4><a href="https://hirehive.com/" target="_blank">hirehive.com</a></h4>
+                </div>
+                <div class="wrap">
+                    <div class="column"></div>
+                    <div class="column">
+                        <p>HireHive is a recruiting platform with over two million candidates applying to companies through it. I was asked to create a memorable and striking brand that could be applied easily to any application.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark">
+                <div class="wrap">
+                    <div class="column">
+                        <div class="subtitle">
+                            <h2>Outline</h2>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <ol><br>
+                            <li><a href="#exploration" title="My role">Design exploration</a></li>
+                            <li><a href="#visual" title="View Visual">Visual</a></li>
+                            <li><a href="#solution" title="View Outcome">Design solution</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="default">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="exploration">01. Design exploration</h5>
+                        <h2>Looking at bees</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">HireHive took its inspiration from the friendly bee 🐝 and its environment, and who doesn't like bees? Honey bees are social and are amazing pollinators. One out of every three mouthfuls of our food depends on pollinators such as bees. Crops that depend on pollination are five times more valuable than those that do not. A bee is a wonderful metaphor for what HireHive does, namely attracting the best talent and then supporting and nurturing that talent.</p>
+                    </div>
+                    <img src="images/hirehive/sketch0.jpg" alt="Initial bee sketch 1">
+                    <img src="images/hirehive/sketch1.jpg" alt="Initial bee sketch 2">
+                    <img src="images/hirehive/sketch2.jpg" alt="Refined bee sketch">
+                </div>
+            </div>
+
+            <div class="dark">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="visual">02. Visual</h5>
+                        <h2>Typography</h2>
+                    </div>
+                    <div class="column">
+                        <p>I used the Dolly typeface from the great typeface foundry, Underware. It is a friendly, warm typeface, and packed full of character.</p>
+                    </div>
+                    <img src="images/hirehive/type.png" class="image-full" alt="Dolly typeface exploration">
+                </div>
+            </div>
+
+            <div class="default spacer-320">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="solution">03. Design solution</h5>
+                        <h2>Bringing it together</h2>
+                    </div>
+                    <div class="column"></div>
+                    <img src="images/hirehive/logo.png" alt="Final HireHive Logo">
+                    <img src="images/hirehive/symbol_ani.gif" alt="Animated HireHive symbol">
+                    <img src="images/hirehive/versions.png" alt="Logo color variations">
+                    <img src="images/hirehive/symbols.png" alt="Brand symbol applications">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Illustration to support the brand</h2>
+                    </div>
+                    <div class="column">
+                        <p>I felt the logo shouldn't stand on its own, and the product needed some visual treatment to support the brand. I decided on lovely bee huts to illustrate concepts within the product and add colour.</p>
+                    </div>
+                    <img src="images/hirehive/huts.png" alt="Bee hut illustrations">
+                    <img src="images/hirehive/huts_more.png" class="no-marg-b" alt="More bee hut variations">
+                </div>
+            </div>
+
+        </div>
+        
+<a id="button"></a>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                © <span id="currentYear">2026</span> David Hall. Made with ❤️ in Cork, Ireland.
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "hdm66tsivr");
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVZNT3NY8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2VVZNT3NY8');
+    </script>
+
+    <script type="text/javascript">
+        var sc_project=12516394;
+        var sc_security="279f9d8a";
+        var sc_invisible=1;
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="web analytics" href="https://statcounter.com/">
+                <img class="statcounter" src="https://c.statcounter.com/12516394/0/279f9d8a/1/" alt="web analytics" />
+            </a>
+        </div>
+    </noscript>
+
+    <script src="scripts/imagesloaded.min.js"></script>
+    <script src="scripts/jquery.fitvids.js"></script>
+    <script src="scripts/jquery.smartmenus.min.js"></script>
+    <script src="scripts/main.js"></script>
+
+    <script type="text/javascript">
+        const header = document.getElementById("header");
+        const scrollProgress = document.getElementById("scrollProgress");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+        const currentYearSpan = document.getElementById("currentYear");
+
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            if (scrollProgress) scrollProgress.style.width = scrollPercent + "%";
+        }
+
+        function updateHeader() {
+            const scrolled = window.pageYOffset > 100;
+            if (header) header.classList.toggle("header-compact", scrolled);
+        }
+
+        function toggleMobileMenu() {
+            const isOpen = mobileMenu.style.display === "block";
+            mobileMenu.style.display = isOpen ? "none" : "block";
+            document.body.style.overflow = isOpen ? "auto" : "hidden";
+        }
+
+        function closeMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        // Animate stats intersection observer logic
+        document.addEventListener('DOMContentLoaded', function() {
+            document.documentElement.classList.add('js-enabled');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSection(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: "-100px 0px" });
+
+            document.querySelectorAll('.animate-stats').forEach(container => observer.observe(container));
+        });
+
+        function animateSection(container) {
+            const numbers = container.querySelectorAll('.animate-number');
+            const symbols = container.querySelectorAll('.animate-symbol');
+            function animateElement(index) {
+                if (index >= numbers.length) return;
+                numbers[index].classList.add('visible');
+                setTimeout(() => {
+                    numbers[index].classList.add('glow');
+                    setTimeout(() => numbers[index].classList.remove('glow'), 600);
+                }, 200);
+                setTimeout(() => symbols[index].classList.add('visible'), 150);
+                setTimeout(() => animateElement(index + 1), 400);
+            }
+            setTimeout(() => animateElement(0), 400);
+        }
+
+        window.addEventListener("scroll", () => {
+            updateScrollProgress();
+            updateHeader();
+        });
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+        }
+
+        document.addEventListener("click", (e) => {
+            if (mobileMenu && mobileMenu.style.display === "block" && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

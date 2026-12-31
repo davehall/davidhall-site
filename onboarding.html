@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <title>Design case study: Helping users onboard through behavioural design | David Hall</title>
+    <meta name="description" content="Cutting through the noise to deliver relevant compliance insights faster, using behavioural design.">
+
+    
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,500;0,600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,300;1,7..72,400&family=Mulish:ital,wght@0,400;0,500;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="styles/child-style.css?v=1">
+
+    <style type="text/css">
+        .site-wrapper .sm-clean a.current, .site-wrapper .sm-clean a:hover { color:#ce3c08; }
+        .site-wrapper blockquote { border-color:#ce3c08; }
+        .site-wrapper .underline:after { background-color:#ce3c08; }
+        .fluid-width-video-wrapper{width:100%;position:relative;padding:0;}
+    </style>
+
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/jquery-migrate.min.js"></script>
+</head>
+
+
+
+<body class="case">
+    <div class="site-wrapper">
+        <div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="./" title="Home">
+                <img src="images/dh-logo.svg" alt="David Hall logo" class="initials">
+                <img src="images/avatar.png" alt="David Hall" class="avatar">
+                <img src="images/dh-logo.svg" alt="David Hall" class="initials-bg">
+            </a>
+        </div>
+    
+        <nav class="nav">
+            <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav">
+          <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+</div>
+          
+        <div class="columns">
+            <img src="images/onboarding/cover.png" class="cover" alt="Customer onboarding cover" data-aos="fade-up">
+            
+            <div class="intro">  
+                <div class="wrap">
+                    <h1>Customer onboarding</h1>
+                    <h3>Cutting through the noise to deliver relevant compliance insights, faster</h3>
+                    <h4><a href="https://complianceandrisks.com/" target="_blank">complianceandrisks.com</a></h4>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <div class="subtitle"></div>
+                    </div>
+                    <div class="column">
+                        <p>At the heart of it, <a href="https://complianceandrisks.com/" target="_blank">C2P Compliance</a> is a news feed of global regulations and standards which many of the biggest multinationals use to manage their product compliance and ship safe products.</p>
+                        <p>Yet they were suffering from a content avalanche. The question was, how do we give them only what is relevant and not drown them in the&nbsp;process? 😬</p>
+                    </div>
+
+                    <h4>The success</h4>
+                    <div class="achievement-container animate-stats">
+                        <div class="achievement-card">
+                            <div class="tag tag-green">Relevance</div>
+                            <div class="main-stat"><span class="animate-number">45</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Reduction in irrelevant content in user's inbox</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="tag tag-pink">Activation</div>
+                            <div class="main-stat"><span class="animate-number">26</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Increase in user activation</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="tag tag-blue">Support</div>
+                            <div class="main-stat"><span class="animate-number">40</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Fewer platform setup support tickets</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="default">  
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Outline</h2>
+                    </div>
+                    <div class="column">
+                        <ol>
+                            <li><a href="#challenge">Problem & goals</a></li>
+                            <li><a href="#role">My role</a></li>
+                            <li><a href="#research">Research & discovery</a></li>
+                            <li><a href="#synthesis">Synthesis & framing</a></li>
+                            <li><a href="#ideation">Ideation & solution </a></li>
+                            <li><a href="#exploration">Design exploration</a></li>
+                            <li><a href="#design">Final design solution</a></li>
+                            <li><a href="#impact">Impact</a></li>
+                            <li><a href="#future">Future opportunities</a></li>
+                        </ol>
+                        <br><br><br><br>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark">  
+                <div class="quote" style="font-size: 2.2rem;">
+                    <span class="quote_mark"></span>
+                    Our product compliance team is under enormous strain at the moment. We have the hardest job in the organisation. Too many regulations from every corner of the world to keep track of. And we make hundreds of products! We can’t do anything until we have filtered out all the outdated and irrelevant regulations.<br>
+                    <span class="attrib">Product compliance manager, top 10&nbsp;multinational</span>
+                </div>
+            </div>
+
+            <div class="default">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="challenge">01. Problem & goals</h5>
+                        <h2>An avalanche of irrelevant content</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">The platform's greatest asset, its comprehensive library of over 90,000 regulations, had become a significant usability barrier. We received consistent feedback that compliance teams were drowning in a 'content avalanche' of irrelevant information. This initial information overload was causing frustration and preventing users from quickly finding value in the product.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="problem-statement-box">
+                        <div class="box-label">Problem statement</div>
+                        <p>Compliance teams are unable to work efficiently because the platform’s comprehensive library, creates information overload. Users need a way to easily surface relevant regulations without being blocked by thousands of irrelevant ones.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>The current inefficient approach</h3>
+                    </div>
+                    <div class="column">
+                        <p>The 'Inbox' was our current solution which had worked up to a point, but with the flood of new regulations in over the past 2 years, it was difficult to keep up.</p>
+                        <p>There are many irrelevant to a specific company, that need to be filtered out to be manageable. Since many regulations and standards overlap with each other and it is hard to keep track of the different permutations. 🤯</p>
+                        <p>There needed to be a solution to filter down the amount of regulations before they arrived at the Inbox.</p>
+                    </div>
+                </div>
+
+                <div class="wrap sm">
+                    <img src="images/onboarding/inbox_avalanche.png" class="no-marg-t" alt="Inbox avalanche diagram">
+                </div>
+            </div>
+
+            <div class="shade">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="role">02. My role</h5>
+                        <h2>Lead product designer</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">My central role was lead product designer, alongside one UX colleague and two project managers. From the very beginning, I was responsible for:</p>                  
+                        <ul>
+                            <li>Driving the design strategy</li>
+                            <li>Interviewing customers</li>
+                            <li>Planning ideation sessions</li>
+                            <li>Executing the design closely with engineering team</li>
+                            <li>Communicating with stakeholders</li>
+                        </ul>
+                    </div>
+                </div>
+                <br><br><br><br>
+            </div>
+
+            <div class="dark">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="research">03. Research & discovery</h5>
+                        <h2>Understanding our users</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">To understand the problem deeply, we began with a research phase to gather evidence directly from our users, who are represented by four distinct personas.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <img src="images/onboarding/personas.png" alt="User Personas">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Interviewing our users</h2>
+                    </div>
+                    <div class="column">
+                        <p>We began by interviewing compliance teams about their experiences. The feedback confirmed they faced a daily irrelevant of content, with much of it being irrelevant, which added to their frustration.</p>
+                        <ul>
+                            <li>Too many irrelevant regulations</li>
+                            <li>Overwhelming avalanche of content</li>
+                            <li>Difficult to know the most important regulations to focus on</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Digging through the data</h2>
+                    </div>
+                    <div class="column">
+                        <p>I also looked at our analytics to find out how quickly users could assess content and flag it as relevant to them.</p>
+                        <p>The data and analytics told us that most users had to do a lot of extra leg work. I saw that most users were scrolling through lists much longer than we had assumed they would, searching on an assortment of keywords just to get to the relevant regulation. They also were filtering frequently to filter down the content to what they could manage.</p>
+                    </div>
+                </div>
+            </div>
+          
+            <div class="default">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="synthesis">04. Synthesis & framing</h5>
+                        <h2>Making sense of the findings</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">After gathering our research, the next step was to synthesize the findings into actionable insights. This allowed us to move from a general problem to a specific, solvable design challenge.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Using Jobs to Be Done (JTBD)</h2>
+                    </div>
+                    <div class="column">
+                        <p>From our findings, we built job stories to focus on the user's needs and motivations. Instead of jumping to a solution, we created these stories to guide us. Our key insights were:</p>
+                        <ul>
+                            <li>Users need to filter content before they see the main interface.</li>
+                            <li>Users need to feel familiar with key concepts during their initial session.</li>
+                            <li>Users need an easier way to define their world of products, content areas, and regulations.</li>
+                        </ul>
+                        <p>Job stories let us concentrate on the user's goal, which gives us a better insight into the personas using the platform.</p>
+                    </div>
+                    <img src="images/onboarding/jobs.svg" alt="Jobs to be done framework">
+                </div>
+            </div>
+
+            <div class="dark">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="challenge">05. The design challenge</h5>
+                        <h2>Increase relevance</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">Based on my synthesised insights, I created a high level 'How Might We' question to frame the design problem. We confirmed the core challenge was to transform the initial experience from one of too much irrelevant content to one of focused and actionable clarity.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="problem-statement-box">
+                        <div class="box-label">Design challenge</div>
+                        <p><strong>How might we</strong> streamline the initial setup process, so that new users can move from too much irrelevant content to a focused and actionable view to quickly find the most relevant compliance content?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="default">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="ideation">06. Ideation & solution</h5>
+                        <h2>Collaborating on ideas</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">With our design challenge clearly defined, I facilitated an ideation workshop to explore potential solutions. As the facilitator, I designed and ran this workshop to ensure we captured diverse perspectives from:</p>
+                        <ul><li>Product management team</li><li>Engineering team</li><li>Customer success team</li><li>QA team</li></ul>
+                        <p>We used Miro as our whiteboard for two 2-hour sessions, one for generating questions and one for generating ideas.</p>
+                        <p>The team gathered and generated ideas.</p>
+                    </div>
+                    <img src="images/onboarding/miro.png" alt="Miro board workshop">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Using collaborative storymapping</h3>
+                    </div>
+                    <div class="column">
+                        <p>Storymapping is a powerful way to map and visualise the user's journey through a product.</p>
+                        <p>I setup ideation sessions with product and engineering teams. Storymapping opened our minds to ideas, and helped us discover potential obstacles.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Mapping the user's journey</h3>
+                    </div>
+                    <div class="column">
+                        <p>Below is an example of a user journey with the basic steps a user needs to take to complete their goal.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/onboarding/journey.jpg" alt="User journey map">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Using Behavioural Design</h3>
+                    </div>
+                    <div class="column">
+                        <p>To create a truly supportive experience, we grounded our design process in behavioural science. This approach uses psychology and motivation to build an environment that supports how users behave, rather than forcing them to conform to how our product works.</p>
+                        <p><a href="https://blog.logrocket.com/ux-design/starter-guide-behavioral-design/" target="_blank" class="ext-link">Learn more about Behavioural Design</a></p>
+                    </div>
+                    <img src="images/onboarding/behavioural.svg" alt="Behavioural design concepts">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>The solution</h2>
+                    </div>
+                    <div class="column">
+                        <p>Finally, we chose our preferred solution, which was a comprehensive and easy to use onboarding experience.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="problem-statement-box">
+                        <div class="box-label">Design solution</div>
+                        <p>An onboarding flow will focus on guiding new users through setting up their experience using familiar compliance mental models. As a secondary outcome, this process will also introduce them to the platform's core concepts before they are presented with relevant content in the Inbox.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="exploration">07. Design Exploration</h5>
+                        <h2>Testing different layouts</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">With a solid concept mapped out, I experimented with different layouts for an onboarding experience.</p>
+                        <p>Some questions I wanted to explore were; should the stepper be on top or bottom, should the buttons be fixed on the bottom or top, what type of imagery should there be and where will it be placed?</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/onboarding/layouts.svg" class="no-marg-t" alt="Layout options">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h2>How many steps should there be?</h2>
+                    </div>
+                    <div class="column">
+                        <p>In the research stage, I found our users were accustomed to dealing with large amounts of content, and they were not put off by form filling. This guided our decision to extend the onboarding experience further than normal, to get more even more preferences from the user.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/onboarding/steps.svg" class="no-marg-t" alt="Step variations">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Visual explorations</h3>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/onboarding/explorations2.png" class="no-marg-t" alt="Visual UI explorations">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Testing flows for<br>different personas</h2>
+                    </div>
+                    <div class="column">
+                        <p>I built out relevant flows for each persona.</p>
+                        <p>Managers didn't need to deal with products and markets, but they needed an overall dashboard and view of their team. Likewise, monitors who assess regulations didn't need a dashboard, but a more comprehensive view of products, markets and policy areas.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/onboarding/explorations.png" class="no-marg-t" alt="Flows for different personas">
+                </div>
+            </div>
+
+            <div class="default">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="design">08. Final design solution</h5>
+                        <h2>Bringing it all together</h2>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Colour palette</h3>
+                    </div>
+                    <div class="column">
+                        <p>I choose a muted palette, as a strong colour palette could become tiring after a few screens. I chose aqua (which is our primary brand colour) and a complimentary green, to give a balanced and calm experience. As there are only a few actions, the aqua felt appropriate to be used here.</p>
+                    </div>
+                    <img src="images/onboarding/palette.svg" alt="Color palette">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Iconography</h3>
+                    </div>
+                    <div class="column">
+                        <p>One of our big challenges is representing the many policy and regulatory areas that exist. Because of the complex concepts, we felt it was easier and more flexible to create icons instead of sourcing photographs that could be harder to comprehend when in a list.</p>
+                    </div>
+                    <img src="images/onboarding/icons.svg" alt="Custom iconography">
+                </div>
+            </div>
+
+            <div class="green">
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Screens</h2>
+                    </div>
+                    <div class="column">
+                        <p>After more testing with hand-picked and engaged users and the internal team, we felt we had a strong user flow and end product.</p>
+                    </div>
+                </div>
+
+                <div class="wrap wide">
+                    <img src="images/onboarding/screen_login.png" alt="Login screen">
+                    <img src="images/onboarding/screen_role.png" alt="Role selection screen">
+                    <img src="images/onboarding/screen_policy_markets.png" alt="Policy and markets screen">
+                    <img src="images/onboarding/screen_final.png" alt="Final onboarding screen">
+                    <img src="images/onboarding/screen_responsive.png" alt="Responsive layout">
+                    <img src="images/onboarding/screen_responsive_final.png" class="image-small" style="max-width: 520px!important" alt="Mobile final screen">
+                </div>
+            </div>
+
+            <div class="dark">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="impact">10. Impact</h5>
+                        <h2>A successful roll out</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">Prior to piloting our new onboarding with select customers, the team defined key metrics to measure the impact on user efficiency, confidence, and activation.</p>
+                        <p>I created a dashboard to track user actions post-onboarding and used FullStory to review the setup interactions. We also sent customers a short satisfaction survey after they completed the new flow.</p>
+                        <h4>The results...</h4>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="achievement-container animate-stats stats-grid">
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-green">Relevance</div>
+                            <div class="main-stat"><span class="animate-number">45</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Reduction in irrelevant content in user's inbox</div>
+                            <div class="text">By personalising their feed from the start, users eliminated the noise and could focus only on what mattered.</div>
+                        </div>
+
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-pink">Activation</div>
+                            <div class="main-stat"><span class="animate-number">26</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Increase in user activation rate post-onboarding</div>
+                            <div class="text">A smoother start led to more users fully adopting the platform within their first 30 days.</div>
+                        </div>
+
+                        <div class="achievement-card dark-theme">
+                              <div class="tag tag-orange">Support</div>
+                              <div class="main-stat"><span class="animate-number">40</span><span class="animate-symbol">%</span></div>
+                              <div class="description">Fewer platform setup support tickets</div>
+                              <div class="text">Users were able to onboard seamlessly without asking for human intervention.</div>
+                        </div>
+
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-blue">Efficiency</div>
+                            <div class="main-stat"><span class="animate-number">62</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Reduction in time to first relevant action</div>
+                            <div class="text">Users found their first critical regulation in minutes, not hours, dramatically speeding up their initial workflow.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <h3>Secondary outcomes</h3>
+                    <div class="achievement-container animate-stats stats-grid">
+                        <div class="achievement-card dark-theme">
+                              <div class="tag tag-blue">Internal training</div>
+                              <div class="main-stat" style="font-size: 2.5em; line-height: 1.2;">Unified</div>
+                              <div class="description">Created a shared mental model for all teams</div>
+                              <div class="text">The onboarding flow became the primary tool for teaching new hires how compliance frameworks are built within the platform.</div>
+                        </div>
+
+                        <div class="achievement-card dark-theme">
+                              <div class="tag tag-pink">Shared understanding</div>
+                              <div class="main-stat" style="font-size: 2.5em; line-height: 1.2;">Empowered</div>
+                              <div class="description">Sales and CS teams could now clearly explain product logic</div>
+                              <div class="text">This clarity gave the sales team more confidence during demos and helped customer success solve problems faster.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shade">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="future">10. Future opportunities</h5>
+                        <h2>AI powered evolution</h2>
+                    </div>
+                    <div class="column"></div>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Smarter recommendations</h3>
+                    </div>
+                    <div class="column">
+                        <p>With the rise of AI, we can now use machine learning to provide even more personalised recommendations. We could suggest the most relevant regulations and standards, making the onboarding process even more efficient.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Use of natural language</h3>
+                    </div>
+                    <div class="column">
+                        <p>This is an obvious improvement. It could allow a user to simply describe their business in plain language (e.g., "We are a pharmaceutical company that manufactures in Ireland and sells products across the EU and North America"). The AI translates this into a fully configured compliance framework, which the user could then review and approve.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="default">  
+
+            <div class="card__wrap">
+                <h3 class="card__wrap__title">Up next...</h3>
+                <a href="docosoft.html" title="View Redesigning DOCOsoft's interface" class="card">
+                    <span class="card__image" style="background-image: url(images/docosoft/docosoft-thumb.jpg);"></span>
+                    <span class="card__text">
+                        <h4>Transforming the financial experience through a product redesign</h4>
+                        <p>A redesign of DOCOsoft's financial platform was badly needed to enhance usability, reduce complexity and create a modern experience.</p>
+                    </span>
+                </a>
+            </div>
+          </div>
+
+
+        </div>
+
+<a id="button"></a>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                © <span id="currentYear">2026</span> David Hall. Made with ❤️ in Cork, Ireland.
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "hdm66tsivr");
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVZNT3NY8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2VVZNT3NY8');
+    </script>
+
+    <script type="text/javascript">
+        var sc_project=12516394;
+        var sc_security="279f9d8a";
+        var sc_invisible=1;
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="web analytics" href="https://statcounter.com/">
+                <img class="statcounter" src="https://c.statcounter.com/12516394/0/279f9d8a/1/" alt="web analytics" />
+            </a>
+        </div>
+    </noscript>
+
+    <script src="scripts/imagesloaded.min.js"></script>
+    <script src="scripts/jquery.fitvids.js"></script>
+    <script src="scripts/jquery.smartmenus.min.js"></script>
+    <script src="scripts/main.js"></script>
+
+    <script type="text/javascript">
+        const header = document.getElementById("header");
+        const scrollProgress = document.getElementById("scrollProgress");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+        const currentYearSpan = document.getElementById("currentYear");
+
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            if (scrollProgress) scrollProgress.style.width = scrollPercent + "%";
+        }
+
+        function updateHeader() {
+            const scrolled = window.pageYOffset > 100;
+            if (header) header.classList.toggle("header-compact", scrolled);
+        }
+
+        function toggleMobileMenu() {
+            const isOpen = mobileMenu.style.display === "block";
+            mobileMenu.style.display = isOpen ? "none" : "block";
+            document.body.style.overflow = isOpen ? "auto" : "hidden";
+        }
+
+        function closeMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        // Animate stats intersection observer logic
+        document.addEventListener('DOMContentLoaded', function() {
+            document.documentElement.classList.add('js-enabled');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSection(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: "-100px 0px" });
+
+            document.querySelectorAll('.animate-stats').forEach(container => observer.observe(container));
+        });
+
+        function animateSection(container) {
+            const numbers = container.querySelectorAll('.animate-number');
+            const symbols = container.querySelectorAll('.animate-symbol');
+            function animateElement(index) {
+                if (index >= numbers.length) return;
+                numbers[index].classList.add('visible');
+                setTimeout(() => {
+                    numbers[index].classList.add('glow');
+                    setTimeout(() => numbers[index].classList.remove('glow'), 600);
+                }, 200);
+                setTimeout(() => symbols[index].classList.add('visible'), 150);
+                setTimeout(() => animateElement(index + 1), 400);
+            }
+            setTimeout(() => animateElement(0), 400);
+        }
+
+        window.addEventListener("scroll", () => {
+            updateScrollProgress();
+            updateHeader();
+        });
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+        }
+
+        document.addEventListener("click", (e) => {
+            if (mobileMenu && mobileMenu.style.display === "block" && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

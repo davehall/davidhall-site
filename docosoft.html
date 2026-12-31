@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <title>Design case study: Redesigning DOCOsoft&#x27;s interface | David Hall</title>
+    <meta name="description" content="Transforming DOCOsoft: How a user-centred redesign drove claim efficiency and satisfaction.">
+
+    
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,500;0,600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,300;1,7..72,400&family=Mulish:ital,wght@0,400;0,500;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="styles/child-style.css?v=1">
+
+    <style type="text/css">
+        .site-wrapper .sm-clean a.current, .site-wrapper .sm-clean a:hover { color:#ce3c08; }
+        .site-wrapper blockquote { border-color:#ce3c08; }
+        .site-wrapper .underline:after { background-color:#ce3c08; }
+        .fluid-width-video-wrapper{width:100%;position:relative;padding:0;}
+    </style>
+
+    <script src="scripts/jquery.min.js"></script>
+    <script src="scripts/jquery-migrate.min.js"></script>
+</head>
+
+<body class="case">
+    <div class="site-wrapper">
+        <div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="./" title="Home">
+                <img src="images/dh-logo.svg" alt="David Hall logo" class="initials">
+                <img src="images/avatar.png" alt="David Hall" class="avatar">
+                <img src="images/dh-logo.svg" alt="David Hall" class="initials-bg">
+            </a>
+        </div>
+    
+        <nav class="nav">
+            <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav">
+          <a href="./#articles" class="nav-link" data-section="articles">Articles</a>
+            <a href="./#projects" class="nav-link" data-section="projects">Projects</a>
+            <a href="https://www.instagram.com/davidhallphotos/" class="nav-link" target="_blank">Photos</a>
+            <a href="https://www.instagram.com/theartfuldesigner/" class="nav-link" target="_blank">Art</a>
+            <a href="./#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+</div>
+
+        <div class="columns">
+            <img src="images/docosoft/docosoft-cover.png" class="cover" alt="DOCOsoft interface cover image">
+
+            <div class="intro" data-aos="fade-in">  
+                <div class="wrap">
+                    <h1>Transforming DOCOsoft</h1>
+                    <h3>How a user-centred redesign drove claim efficiency and satisfaction</h3>
+                    <h4><a href="https://docosoft.com/" target="_blank">docosoft.com</a></h4>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <div class="subtitle"></div>
+                    </div>
+                    <div class="column">
+                        <p style="font-size:1.3em">This is the design story of DOCOsoft, the claim management platform where my redesign significantly improved user interaction and efficiency.</p>
+                    </div>
+                    <div class="achievement-container animate-stats">
+                        <div class="achievement-card">
+                            <div class="tag tag-blue">Efficiency</div>
+                            <div class="main-stat"><span class="animate-number">32</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Reduction in average claim submission time</div>
+                        </div>
+                        
+                        <div class="achievement-card">
+                            <div class="tag tag-pink">Customer success</div>
+                            <div class="main-stat"><span class="animate-number">25</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Lowered support tickets related to product navigation</div>
+                        </div>
+                        
+                        <div class="achievement-card">
+                            <div class="tag tag-green">Satisfaction</div>
+                            <div class="main-stat"><span class="animate-number">4</span><span class="animate-symbol">/5</span></div>
+                            <div class="description">User satisfaction achieved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="default" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Outline</h2>
+                    </div>
+                    <div class="column">
+                        <ol>
+                            <li><a href="#challenge">The problem</a></li>
+                            <li><a href="#goal">Goal</a></li>
+                            <li><a href="#research">Research</a></li>
+                            <li><a href="#heuristic">Heuristic review</a></li>
+                            <li><a href="#architecture">Architecture review</a></li>
+                            <li><a href="#principles">Design principles</a></li>
+                            <li><a href="#exploration">Design exploration</a></li>
+                            <li><a href="#design">Solution</a></li>
+                            <li><a href="#impact">Impact</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="challenge">01: The problem</h5>
+                        <h2>Fixing usability and performance issues</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">The DOCOsoft team wanted an overhaul of their basic system.</p>
+                        <p>They were getting a lot of feedback from users about many issues such as:</p>
+                        <ul>
+                            <li>Difficulty in navigating through the platform</li>
+                            <li>Difficulty in finding sections</li>
+                            <li>Misunderstanding icons and labels</li>
+                            <li>Missing essential feedback on completing tasks or interactions</li>
+                            <li>Frustration at the slow performance of certain pages</li>
+                        </ul>
+                        <p>It had the feel of an out of the box design. They were using React components, but these has not been tweaked. Even though DOCOsoft had branding for their website, this was not reflected in the system.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="goal">02: Goal</h5>
+                        <h2>Less complex</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">I met with DOCOsoft team, and discussed where they wanted to take the platform. The number one aim was simple. It was to make the platform more usable, accessible and reduce the complexity in the architectural flow.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="default" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="research">03: Research</h5>
+                        <h3>Understanding the data</h3>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">I was lucky to have tons of preliminary research already. The DOCOsoft team gave me all the research they had done up to that point, including analytics about current users. I had this data to base my design on. They had done extensive user analysis with the current version, so there were many insights available.</p>
+                        <p>Since the content was the core of this type of platform, I became familiar with the help of DOCOsoft’s team with how it was structured.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="heuristic">04: Heuristic review </h5>
+                        <h2>Finding issues</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">I began by creating a heuristic review of the current system to find usability and performance issues. It was important to fix any issues before even thinking about a redesign. Once I completed a thorough review, I prepared a report for the dev team to work on.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column col-full">
+                        <h3>Example pages from review</h3>
+                        <img src="images/docosoft/review.png" alt="Review annotations on dashboard">
+                        <img src="images/docosoft/review-rating.jpg" alt="Review metrics">
+                        <img src="images/docosoft/review-page.png" alt="Specific page review notes">
+                    </div>
+                </div>
+            </div>
+
+            <div class="default" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="architecture">05: Architecture review</h5>
+                        <h2>Re-organising the content architecture</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">The “why” is the website’s focus. In order to find the focus, look to the architecture of the existing structure.</p>
+                        <p>Goals for re-architecting:</p>
+                        <ul>
+                            <li>Reduce the amount of entry points to the same view</li>
+                            <li>Combine sections that hold similar content and reduce duplication</li>
+                            <li>Re-organise pages into more logical groups</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>The current architecture</h3>
+                    </div>
+                    <div class="column">
+                        <p>I captured each existing screen to show both layout structure and build up a list of component types.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/current.png" class="no-marg-t" alt="Map of current architecture">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>The new proposed architecture</h3>
+                    </div>
+                    <div class="column">
+                        <p>Much like a building, a design needs to have a strong foundation and coherent flow that allows the user to find their way around easily. I proposed a simplified and unified architecture.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/architecture.png" alt="New streamlined architecture">
+                </div>
+            </div>
+
+            <div class="dark" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="principles">06: Design principles</h5>
+                        <h2>A simple plan to follow</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">The most important goal in the redesign was to allow the user to get their jobs done as quickly and efficiently as impossible. This meant focusing on the most important actions for each user flow. If I was going to do this, without getting lost in the system's complexity, I needed a plan to begin with. I created these principles to keep me focused during the project.</p>
+                        <img src="images/docosoft/principles.png" alt="Design principles documentation">
+                    </div>
+                </div>
+            </div>
+
+            <div class="shade" data-aos="fade-in">  
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="exploration">07: Design exploration </h5>
+                        <h2>Layout variations</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">Creating a sound structure was important and getting the right layout was critical. Based on current feedback, users preferred having access to navigation on the side.</p>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Vertical navigation</h3>
+                    </div>
+                    <div class="column"></div>
+                    <img src="images/docosoft/layout-a.svg" class="no-marg-t" alt="Vertical layout wireframe">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Horizontal navigation</h3>
+                    </div>
+                    <div class="column"></div>
+                    <img src="images/docosoft/layout-b.svg" class="no-marg-t" alt="Horizontal layout wireframe">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Mobile layout</h3>
+                    </div>
+                    <div class="column"></div>
+                    <img src="images/docosoft/layout-mobile.svg" class="no-marg-t" alt="Mobile layout wireframe">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Example of claim creation</h2>
+                    </div>
+                    <div class="column">
+                        <p>I began creating user flows. The create claim flow was a good example of the interactions I created.</p>
+                        <p>The challenge was to make sure the user entered their 'policy reference number' before they continued to fill in the rest of the fields.</p>
+                        <p>Since the claim data was populated from this policy reference number, the first action needed to be on the same screen, constraining the user before they could continue. Yet it had to be intuitive and clear enough so that the user knew what the next step was.</p>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/flow.png" alt="User flow for creating a claim">
+                </div>
+            </div>
+
+            <div class="default spacer-320">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="design">08: Solution </h5>
+                        <h2>Bringing it all together</h2>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Choosing the perfect typeface</h3>
+                    </div>
+                    <div class="column">
+                        <p>Choosing the right typeface that is both flexible and readable was critical, and so I choose IBM Plex.</p>
+                    </div>
+                    <img src="images/docosoft/typography.png" alt="IBM Plex typography specs">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Tweaking the palette</h3>
+                    </div>
+                    <div class="column">
+                        <p>The marketing team had already defined a colour palette, so I needed to tweak it so it would work for the redesign. It is one thing using over saturated colours in a marketing website, but these needed to be toned down to be useable in a critical work context.</p>
+                    </div>
+                    <img src="images/docosoft/palette.svg" alt="Toned down color palette">
+                </div>
+                <div class="wrap">
+                    <div class="column">
+                        <h3>Components library</h3>
+                    </div>
+                    <div class="column">
+                        <p>I created a base library of components to get the developers started.</p>
+                    </div>
+                    <img src="images/docosoft/buttons.png" alt="UI component: Buttons">
+                    <img src="images/docosoft/forms.png" alt="UI component: Forms">
+                    <img src="images/docosoft/message.png" alt="UI component: Messaging">
+                </div>
+
+                <div class="wrap">
+                    <div class="column">
+                        <h2>Screens</h2>
+                    </div>
+                </div>
+                <div class="wrap">
+                    <div class="column col-full">
+                        <h3>Claims inbox</h3>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/Inbox.png" class="no-marg-t" alt="Final screen: Claims inbox">
+                </div>
+                <div class="wrap">
+                    <div class="column col-full">
+                        <h3>Create claim</h3>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/claim-create.png" class="no-marg-t" alt="Final screen: Create claim">
+                </div>
+                <div class="wrap">
+                    <div class="column col-full">
+                        <h3>Claim view</h3>
+                    </div>
+                </div>
+                <div class="wrap wide">
+                    <img src="images/docosoft/claim.png" class="no-marg-t" alt="Final screen: Claim view">
+                </div>
+            </div>
+
+            <div class="dark">
+                <div class="wrap">
+                    <div class="column">
+                        <h5 id="outcomes">09. Impact</h5>
+                        <h2>Key outcomes from the redesign</h2>
+                    </div>
+                    <div class="column">
+                        <p class="start-sec">The redesign of the DOCOsoft platform focused on enhancing usability and efficiency. The success of these changes is reflected in several key performance improvements observed post-implementation, along with positive internal feedback on the system's clarity and ease of training new users.</p>
+                    </div>
+                </div>
+
+                <div class="wrap">
+                    <div class="achievement-container animate-stats stats-grid">
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-blue">Efficiency</div>
+                            <div class="main-stat"><span class="animate-number">32</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Reduction in average claim submission time 👇 </div>
+                            <div class="text">This marked a significant win for usability, especially benefiting less tech-savvy users and streamlining the entire process.</div>
+                        </div>
+                        
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-pink">Usability</div>
+                            <div class="main-stat"><span class="animate-number">40</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Decrease in user error rates during submission 👏</div>
+                            <div class="text">Achieved through clearer user flows, more intuitive navigation, and improved field validation implemented in the redesign.</div>
+                        </div>
+                        
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-green">Customer success</div>
+                            <div class="main-stat"><span class="animate-number">25</span><span class="animate-symbol">%</span></div>
+                            <div class="description">Drop in support tickets related 🫶</div>
+                            <div class="text">Users found the platform easier to understand, leading to fewer requests for assistance and a smoother experience.</div>
+                        </div>
+                        
+                        <div class="achievement-card dark-theme">
+                            <div class="tag tag-purple">Satisfaction</div>
+                            <div class="main-stat"><span class="animate-number">+</span><span class="animate-symbol">24</span></div>
+                            <div class="description">Point increase in user satisfaction (NPS) 😄</div>
+                            <div class="text">Overall user satisfaction, captured in internal surveys, moved from +12 to +36, a solid improvement.</div>
+                        </div>
+                        <br><br><br>
+                    </div>
+                </div>
+
+                <div class="shade">  
+                    <div class="wrap wide">
+                        <div class="quote">
+                            <span class="quote_mark"></span>
+                             The design you delivered holds up very well, and it’s served as a strong base for further enhancements. Definitely a success story in&nbsp;our&nbsp;books.
+                            <span class="attrib">
+                                <span class="quote-img-container">
+                                    <img src="images/docosoft/docosoft-logo.png" alt="DOCOsoft logo" class="quote-img">
+                                </span>
+                                Anthony Freeman, Product Manager, DOCOsoft
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           <div class="shade">  
+
+            <div class="card__wrap">
+                <h3 class="card__wrap__title">Up next...</h3>
+                <a href="ai-search.html" title="Most popular" class="card">
+                    <span class="card__image" style="background-image: url(images/ai-search/eu-thumb.jpg);"></span>
+                    <span class="card__text">
+                        <h4>Euro Law: Designing an AI search experience</h4>
+                        <p>The challenge lay in creating a search experience that delivers precise results swiftly, while also providing essential context for informed decision-making for law makers in Europe.</p>
+                    </span>
+                </a>
+            </div>
+          </div>
+
+        </div>
+
+<a id="button"></a>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                © <span id="currentYear">2026</span> David Hall. Made with ❤️ in Cork, Ireland.
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "hdm66tsivr");
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVZNT3NY8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2VVZNT3NY8');
+    </script>
+
+    <script type="text/javascript">
+        var sc_project=12516394;
+        var sc_security="279f9d8a";
+        var sc_invisible=1;
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="web analytics" href="https://statcounter.com/">
+                <img class="statcounter" src="https://c.statcounter.com/12516394/0/279f9d8a/1/" alt="web analytics" />
+            </a>
+        </div>
+    </noscript>
+
+    <script src="scripts/imagesloaded.min.js"></script>
+    <script src="scripts/jquery.fitvids.js"></script>
+    <script src="scripts/jquery.smartmenus.min.js"></script>
+    <script src="scripts/main.js"></script>
+
+    <script type="text/javascript">
+        const header = document.getElementById("header");
+        const scrollProgress = document.getElementById("scrollProgress");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const navLinks = document.querySelectorAll(".nav-link, .mobile-nav-link");
+        const currentYearSpan = document.getElementById("currentYear");
+
+        if (currentYearSpan) {
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            if (scrollProgress) scrollProgress.style.width = scrollPercent + "%";
+        }
+
+        function updateHeader() {
+            const scrolled = window.pageYOffset > 100;
+            if (header) header.classList.toggle("header-compact", scrolled);
+        }
+
+        function toggleMobileMenu() {
+            const isOpen = mobileMenu.style.display === "block";
+            mobileMenu.style.display = isOpen ? "none" : "block";
+            document.body.style.overflow = isOpen ? "auto" : "hidden";
+        }
+
+        function closeMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        // Animate stats intersection observer logic
+        document.addEventListener('DOMContentLoaded', function() {
+            document.documentElement.classList.add('js-enabled');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSection(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: "-100px 0px" });
+
+            document.querySelectorAll('.animate-stats').forEach(container => observer.observe(container));
+        });
+
+        function animateSection(container) {
+            const numbers = container.querySelectorAll('.animate-number');
+            const symbols = container.querySelectorAll('.animate-symbol');
+            function animateElement(index) {
+                if (index >= numbers.length) return;
+                numbers[index].classList.add('visible');
+                setTimeout(() => {
+                    numbers[index].classList.add('glow');
+                    setTimeout(() => numbers[index].classList.remove('glow'), 600);
+                }, 200);
+                setTimeout(() => symbols[index].classList.add('visible'), 150);
+                setTimeout(() => animateElement(index + 1), 400);
+            }
+            setTimeout(() => animateElement(0), 400);
+        }
+
+        window.addEventListener("scroll", () => {
+            updateScrollProgress();
+            updateHeader();
+        });
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+        }
+
+        document.addEventListener("click", (e) => {
+            if (mobileMenu && mobileMenu.style.display === "block" && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
